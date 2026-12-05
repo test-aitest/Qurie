@@ -68,11 +68,13 @@ The model never writes a temperature, a test result or a prediction into the rec
 
 ## Memory
 
-Qurie keeps what it learns about each arm as a small map of facts. Each fact has a type: arm, motor, task, run, finding or fix, and the facts link to each other. They are kept as GBrain pages. A new task on the same arm starts from what worked before, and a fix that failed is not offered again.
+Qurie keeps what it learns about each arm as a typed map of facts, saved as GBrain pages. A new task on the same arm starts from it, and code refuses a fix that already failed.
 
-<img src="docs/memory.svg" alt="Memory test: raw logs used 49,383 input tokens and repeated a failed fix 0 of 40 times; the typed evidence bundle used 25,396 tokens and repeated 9 of 40; no memory used 25,271 tokens and repeated 14 of 40" width="100%">
+<img src="docs/memory-map.svg" alt="Memory map: a joint is part_of a robot; a job ran_on a robot and is for_task a task; a finding is about a joint and based_on a job; a fix answers a finding and is verified_by or refuted_by a job. Example: desk-arm, elbow_flex 5.66 K/W, task 200 g 10 a minute 60 min, tuning round 2, fix learning rounds 60 to 90 did not hold." width="100%">
 
-In a test, the same model got 4 stuck tasks, 10 tries each, with three kinds of memory. Raw logs stopped it from repeating a failed fix (0 of 40) but cost about twice the tokens. The typed evidence did not help much yet (9 of 40, against 14 with no memory), because it reads only settled fixes and that day's fixes were not settled. The next step is to let it also read pass and fail results from the run pages. The 1,000-world checks of these fixes are not finished: the cloud runs hit their spending limit.
+<img src="docs/memory.svg" alt="Memory test, 4 stuck tasks with 10 tries each: raw logs used 49,383 input tokens a try and repeated a failed fix 0 of 40 times; typed evidence used 25,396 tokens and 9 of 40; no memory used 25,271 tokens and 14 of 40" width="100%">
+
+Tries of one task are alike, so these are not 40 independent samples. The 1,000-world checks of the suggested fixes are not finished, because the cloud runs hit their spending limit.
 
 ## What to look at
 

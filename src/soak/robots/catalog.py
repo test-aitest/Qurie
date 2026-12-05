@@ -1,3 +1,4 @@
+import re
 from dataclasses import dataclass
 
 from soak.arm.families import FEETECH_STS
@@ -88,4 +89,18 @@ def find(name: str) -> RobotEntry | None:
     for robot in ROBOTS:
         if key == robot.id or key in {alias.replace(" ", "") for alias in robot.aliases}:
             return robot
+    return None
+
+
+def _plain(text: str) -> str:
+    return " ".join(text.lower().replace("-", " ").replace("_", " ").split())
+
+
+def elsewhere(text: str) -> RobotEntry | None:
+    plain = _plain(text)
+    for entry in ROBOTS:
+        if entry.connects:
+            continue
+        if any(re.search(rf"\b{re.escape(_plain(alias))}\b", plain) for alias in entry.aliases):
+            return entry
     return None

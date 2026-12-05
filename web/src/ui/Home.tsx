@@ -1,7 +1,7 @@
 import { Fragment, useCallback, useEffect, useId, useRef, useState } from 'react'
 import { act, api } from '../api'
 import { joinClasses, learnPlace } from '../format'
-import { aiModel, armChip, budget, type DoctorRow, type Pick, simulator, tone, type Usage } from '../home'
+import { aiModel, armChip, budget, type DoctorRow, EXAMPLES, examplesFor, type Pick, robotTile, simulator, tone, type Usage } from '../home'
 import { sendProblem } from '../motion'
 import { isBusy } from '../nav'
 import type { Snapshot } from '../types'
@@ -149,7 +149,11 @@ function BudgetCard({ usage, checking, onCheck }: { usage: Usage | undefined; ch
 }
 
 export function Home({ s, onShowSide }: { s: Snapshot; onShowSide: () => void }) {
-  const [text, setText] = useState('')
+  const [text, setText] = useState(EXAMPLES[0].text)
+  const [typed, setTyped] = useState(false)
+  const [listing, setListing] = useState(false)
+  const [active, setActive] = useState(-1)
+  const listId = useId()
   const [hint, setHint] = useState('')
   const [rows, setRows] = useState<DoctorRow[]>([])
   const [usage, setUsage] = useState<Usage | null | undefined>(undefined)
@@ -182,6 +186,44 @@ export function Home({ s, onShowSide }: { s: Snapshot; onShowSide: () => void })
   const cloud = s.host === 'cloud'
   const sim = simulator(byName.MuJoCo)
   const model = aiModel(byName.Reading)
+  const examples = examplesFor(typed ? text : '')
+  const listed = listing && examples.length > 0
+
+  const showList = () => {
+    setListing(true)
+    setActive(-1)
+  }
+
+  const hideList = () => {
+    setListing(false)
+    setActive(-1)
+  }
+
+  const pickExample = (index: number) => {
+    setText(examples[index].text)
+    setTyped(false)
+    setHint('')
+    hideList()
+  }
+
+  const onBoxKey = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    const last = examples.length - 1
+    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+      event.preventDefault()
+      if (listed && active >= 0) pickExample(active)
+      else send()
+    } else if (event.key === 'ArrowDown' && (listed || examples.length > 0)) {
+      event.preventDefault()
+      setListing(true)
+      setActive((index) => (listed ? Math.min(last, index + 1) : 0))
+    } else if (event.key === 'ArrowUp' && listed) {
+      event.preventDefault()
+      setActive((index) => (index < 0 ? last : index - 1))
+    } else if (event.key === 'Escape' && listed) {
+      event.preventDefault()
+      hideList()
+    } else if (event.key === 'Tab') hideList()
+  }
 
   const send = () => {
     const value = text.trim()
@@ -224,20 +266,46 @@ export function Home({ s, onShowSide }: { s: Snapshot; onShowSide: () => void })
           ref={box}
           className="txt"
           aria-label="What should your robot do?"
+          aria-autocomplete="list"
+          aria-haspopup="listbox"
+          aria-controls={listed ? listId : undefined}
+          aria-activedescendant={listed && active >= 0 ? `${listId}-${active}` : undefined}
           placeholder={EXAMPLE}
           value={text}
           rows={2}
+          onFocus={showList}
+          onClick={() => setListing(true)}
+          onBlur={hideList}
           onChange={(event) => {
             setText(event.target.value)
+            setTyped(true)
             setHint('')
+            showList()
           }}
-          onKeyDown={(event) => {
-            if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
-              event.preventDefault()
-              send()
-            }
-          }}
+          onKeyDown={onBoxKey}
         />
+        {listed && (
+          <ul id={listId} className="hx-menu hx-ex" role="listbox" aria-label="Example requests">
+            {examples.map((example, index) => (
+              <li
+                id={`${listId}-${index}`}
+                key={example.label}
+                role="option"
+                aria-selected={index === active}
+                className={joinClasses('hx-mi', index === active && 'hx-hv')}
+                onMouseDown={(event) => event.preventDefault()}
+                onPointerEnter={() => setActive(index)}
+                onClick={() => pickExample(index)}
+              >
+                <b>{example.label}</b>
+                <span>{example.text}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+        <span className="hx-sr" role="status">
+          {listed ? `${examples.length} example ${examples.length === 1 ? 'request' : 'requests'}. Up and down to choose, Enter to use.` : ''}
+        </span>
         {pick.picked && <VideoChip name={pick.picked.file.name} seconds={pick.picked.duration_s} onRemove={pick.clear} />}
         <div className="tools">
           <AttachInput pick={pick} />
@@ -265,18 +333,23 @@ export function Home({ s, onShowSide }: { s: Snapshot; onShowSide: () => void })
               <span>from MuJoCo Menagerie</span>
             </div>
             <div className="hx-minis">
-              {ROBOTS.map((robot) => (
-                <span className="hx-mini" key={robot.file}>
-                  <img className="hx-simv" src={`/robots/${robot.file}.webp`} alt={`${robot.name} in MuJoCo`} width="480" height="300" decoding="async" />
-                  <span className="hx-rid">{robot.name}</span>
-                  {robot.file === 'robotstudio_so101' && (
-                    <span className="hx-ron">
-                      <i className="dot good" />
-                      {onUsb ? 'USB' : 'Sim'}
-                    </span>
-                  )}
-                </span>
-              ))}
+              {ROBOTS.map((robot) => {
+                const tile = robotTile(robot.file, robot.name, onUsb)
+                return (
+                  <span className={joinClasses('hx-mini', tile.active ? 'hx-on' : 'hx-off')} key={robot.file} aria-disabled={tile.active ? undefined : true}>
+                    <img className="hx-simv" src={`/robots/${robot.file}.webp`} alt={tile.alt} width="480" height="300" decoding="async" />
+                    <span className="hx-rid">{robot.name}</span>
+                    {tile.active ? (
+                      <span className="hx-ron">
+                        <i className="dot good" />
+                        {tile.badge}
+                      </span>
+                    ) : (
+                      <span className="hx-tag">{tile.badge}</span>
+                    )}
+                  </span>
+                )
+              })}
             </div>
           </div>
           <div className="hx-pn hx-cx">

@@ -1,38 +1,149 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="308" viewBox="0 0 1000 308" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
-  <title>Memory test: input tokens and repeated failed fixes for raw logs, the typed evidence bundle and no memory</title>
-  <rect x="0.5" y="0.5" width="999" height="307" rx="14" fill="#FFFFFF" stroke="#E6E1D8"/>
-  <text x="22" y="36" font-size="16" font-weight="600" fill="#1C1A17">What the fix agent was given, and what it did (4 stalled tasks, 10 tries each)</text>
-  <text x="22" y="58" font-size="12.5" fill="#5E5850">Same model and same prompt every time. Only the memory changed. Measured, 120 tries in all.</text>
-  <text x="180" y="98" font-size="13" font-weight="600" fill="#3E3A35">Input tokens per try (average)</text>
-  <text x="640" y="98" font-size="13" font-weight="600" fill="#3E3A35">Repeated a fix that had already failed</text>
-  <g font-size="13.5" fill="#1C1A17">
-    <text x="22" y="133">Raw logs</text>
-    <text x="22" y="173">Typed evidence</text>
-    <text x="22" y="213">No memory</text>
-  </g>
-  <g stroke="#D9D3CA" stroke-width="1">
-    <line x1="180" y1="110" x2="180" y2="228"/>
-    <line x1="640" y1="110" x2="640" y2="228"/>
-  </g>
-  <g fill="#3E3A35">
-    <rect x="180" y="117" width="355.6" height="22" rx="4"/>
-    <rect x="180" y="157" width="182.9" height="22" rx="4"/>
-    <rect x="180" y="197" width="182.0" height="22" rx="4"/>
-    <rect x="640" y="117" width="2" height="22"/>
-    <rect x="640" y="157" width="58.5" height="22" rx="4"/>
-    <rect x="640" y="197" width="91" height="22" rx="4"/>
-  </g>
-  <g font-size="13" fill="#1C1A17">
-    <text x="527" y="133" text-anchor="end" fill="#FFFFFF" font-weight="600">49,383</text>
-    <text x="371" y="173">25,396</text>
-    <text x="370" y="213">25,271</text>
-    <text x="650" y="133">0 of 40</text>
-    <text x="707" y="173">9 of 40</text>
-    <text x="739" y="213">14 of 40</text>
-  </g>
-  <g font-size="12" fill="#5E5850">
-    <text x="22" y="254">Raw logs never repeated a failed fix, but each try read about 24,000 more tokens. The typed bundle read only settled fixes,</text>
-    <text x="22" y="272">and the fixes from that day were not settled yet, so it got about the same input as no memory. Tries of one task are alike,</text>
-    <text x="22" y="290">so these are not 40 independent samples.</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="420" viewBox="0 0 1000 420" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Memory test, 4 stuck tasks with 10 tries each: raw logs used 49,383 input tokens a try and repeated a failed fix 0 of 40 times; typed evidence used 25,396 tokens and repeated 9 of 40; no memory used 25,271 tokens and repeated 14 of 40</title>
+  <rect x="0.5" y="0.5" width="999" height="419" rx="16" fill="#FFFFFF" stroke="#E6E1D8"/>
+  <text x="24" y="42" font-size="20" font-weight="700" fill="#1C1A17">Does the memory help the fix advisor?</text>
+  <text x="24" y="66" font-size="14" fill="#4A453F">4 stuck tasks, 10 tries each, the same model and prompt. Only what it was given changed. All measured.</text>
+  <text x="250" y="106" font-size="14" font-weight="700" fill="#3E3A35">Input tokens per try</text>
+  <text x="610" y="106" font-size="14" font-weight="700" fill="#3E3A35">Repeated a fix that had already failed</text>
+  <line x1="250" y1="118" x2="250" y2="300" stroke="#D9D3CA"/>
+  <text x="24" y="147" font-size="16" font-weight="700" fill="#1C1A17">Raw logs</text>
+  <text x="24" y="166" font-size="14" fill="#5E5850">the run files as they are</text>
+  <rect x="250" y="136" width="296.3" height="26" rx="4" fill="#3E3A35"/>
+  <text x="556.3" y="155" font-size="15" font-weight="600" fill="#1C1A17">49,383</text>
+  <circle cx="616" cy="142" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="630" cy="142" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="644" cy="142" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="658" cy="142" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="672" cy="142" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="686" cy="142" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="700" cy="142" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="714" cy="142" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="728" cy="142" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="742" cy="142" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="756" cy="142" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="770" cy="142" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="784" cy="142" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="798" cy="142" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="812" cy="142" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="826" cy="142" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="840" cy="142" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="854" cy="142" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="868" cy="142" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="882" cy="142" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="616" cy="158" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="630" cy="158" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="644" cy="158" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="658" cy="158" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="672" cy="158" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="686" cy="158" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="700" cy="158" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="714" cy="158" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="728" cy="158" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="742" cy="158" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="756" cy="158" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="770" cy="158" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="784" cy="158" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="798" cy="158" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="812" cy="158" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="826" cy="158" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="840" cy="158" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="854" cy="158" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="868" cy="158" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="882" cy="158" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <text x="900" y="155" font-size="15" font-weight="600" fill="#1C1A17">0 of 40</text>
+  <text x="24" y="209" font-size="16" font-weight="700" fill="#1C1A17">Typed evidence</text>
+  <text x="24" y="228" font-size="14" fill="#5E5850">from the GBrain pages</text>
+  <rect x="250" y="198" width="152.4" height="26" rx="4" fill="#3E3A35"/>
+  <text x="412.4" y="217" font-size="15" font-weight="600" fill="#1C1A17">25,396</text>
+  <circle cx="616" cy="204" r="5.5" fill="#D9601C"/>
+  <circle cx="630" cy="204" r="5.5" fill="#D9601C"/>
+  <circle cx="644" cy="204" r="5.5" fill="#D9601C"/>
+  <circle cx="658" cy="204" r="5.5" fill="#D9601C"/>
+  <circle cx="672" cy="204" r="5.5" fill="#D9601C"/>
+  <circle cx="686" cy="204" r="5.5" fill="#D9601C"/>
+  <circle cx="700" cy="204" r="5.5" fill="#D9601C"/>
+  <circle cx="714" cy="204" r="5.5" fill="#D9601C"/>
+  <circle cx="728" cy="204" r="5.5" fill="#D9601C"/>
+  <circle cx="742" cy="204" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="756" cy="204" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="770" cy="204" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="784" cy="204" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="798" cy="204" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="812" cy="204" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="826" cy="204" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="840" cy="204" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="854" cy="204" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="868" cy="204" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="882" cy="204" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="616" cy="220" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="630" cy="220" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="644" cy="220" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="658" cy="220" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="672" cy="220" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="686" cy="220" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="700" cy="220" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="714" cy="220" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="728" cy="220" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="742" cy="220" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="756" cy="220" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="770" cy="220" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="784" cy="220" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="798" cy="220" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="812" cy="220" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="826" cy="220" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="840" cy="220" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="854" cy="220" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="868" cy="220" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="882" cy="220" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <text x="900" y="217" font-size="15" font-weight="600" fill="#1C1A17">9 of 40</text>
+  <text x="24" y="271" font-size="16" font-weight="700" fill="#1C1A17">No memory</text>
+  <text x="24" y="290" font-size="14" fill="#5E5850">no past jobs or fixes</text>
+  <rect x="250" y="260" width="151.6" height="26" rx="4" fill="#3E3A35"/>
+  <text x="411.6" y="279" font-size="15" font-weight="600" fill="#1C1A17">25,271</text>
+  <circle cx="616" cy="266" r="5.5" fill="#D9601C"/>
+  <circle cx="630" cy="266" r="5.5" fill="#D9601C"/>
+  <circle cx="644" cy="266" r="5.5" fill="#D9601C"/>
+  <circle cx="658" cy="266" r="5.5" fill="#D9601C"/>
+  <circle cx="672" cy="266" r="5.5" fill="#D9601C"/>
+  <circle cx="686" cy="266" r="5.5" fill="#D9601C"/>
+  <circle cx="700" cy="266" r="5.5" fill="#D9601C"/>
+  <circle cx="714" cy="266" r="5.5" fill="#D9601C"/>
+  <circle cx="728" cy="266" r="5.5" fill="#D9601C"/>
+  <circle cx="742" cy="266" r="5.5" fill="#D9601C"/>
+  <circle cx="756" cy="266" r="5.5" fill="#D9601C"/>
+  <circle cx="770" cy="266" r="5.5" fill="#D9601C"/>
+  <circle cx="784" cy="266" r="5.5" fill="#D9601C"/>
+  <circle cx="798" cy="266" r="5.5" fill="#D9601C"/>
+  <circle cx="812" cy="266" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="826" cy="266" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="840" cy="266" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="854" cy="266" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="868" cy="266" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="882" cy="266" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="616" cy="282" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="630" cy="282" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="644" cy="282" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="658" cy="282" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="672" cy="282" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="686" cy="282" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="700" cy="282" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="714" cy="282" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="728" cy="282" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="742" cy="282" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="756" cy="282" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="770" cy="282" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="784" cy="282" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="798" cy="282" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="812" cy="282" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="826" cy="282" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="840" cy="282" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="854" cy="282" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="868" cy="282" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <circle cx="882" cy="282" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/>
+  <text x="900" y="279" font-size="15" font-weight="600" fill="#1C1A17">14 of 40</text>
+  <circle cx="616" cy="312" r="5.5" fill="#D9601C"/><text x="628" y="317" font-size="14" fill="#5E5850">repeated</text>
+  <circle cx="712" cy="312" r="5" fill="#FFFFFF" stroke="#BDB5AA" stroke-width="1.5"/><text x="724" y="317" font-size="14" fill="#5E5850">did not repeat (one dot per try)</text>
+  <rect x="24" y="334" width="952" height="66" rx="12" fill="#F3EFE8"/>
+  <text x="40" y="361" font-size="15" font-weight="700" fill="#1C1A17">Raw logs stopped the repeats but cost about twice the tokens. The typed evidence has not helped yet:</text>
+  <text x="40" y="385" font-size="15" fill="#1C1A17">it reads only settled fixes, and that day's fixes were not settled. Next: let it read pass and fail results too.</text>
 </svg>

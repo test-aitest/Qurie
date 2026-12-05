@@ -1477,8 +1477,8 @@ button {
   animation: none;
   opacity: 1;
 }
-.app:not(.st-plan) .g-plan .spn,
-.app:not(.st-cert) .g-cert .spn {
+.app:not(.st-plan) .g-plan .step .spn,
+.app:not(.st-cert) .g-cert .step .spn {
   display: none;
 }
 .app:not(.st-plan) .g-plan .ok,
@@ -3713,6 +3713,24 @@ button {
   height: 20px;
   font-size: 11px;
 }
+.hx-mini.hx-on {
+  border: 1.5px solid #1c1a17;
+}
+.hx-mini.hx-off {
+  cursor: default;
+}
+.hx-mini.hx-off .hx-simv {
+  opacity: 0.45;
+  filter: grayscale(1);
+}
+.hx-mini.hx-off .hx-rid {
+  color: #a39c92;
+}
+.hx-mini .hx-tag {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+}
 .hx-ig {
   list-style: none;
   margin: 0;
@@ -5095,4 +5113,39 @@ label.hx-mi {
   margin: 0;
   font-size: 13.5px;
   color: #1c1a17;
+}
+.hx-menu.hx-ex {
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  width: auto;
+  margin: 0;
+  list-style: none;
+  transform-origin: 50% 0;
+}
+.hx-ex .hx-mi {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  height: auto;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+.hx-ex .hx-mi b {
+  font-weight: 500;
+  font-size: 14px;
+}
+.hx-ex .hx-mi span {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: #6e675e;
+}
+.hx-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

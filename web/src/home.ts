@@ -22,6 +22,29 @@ type Host = Snapshot['host']
 
 const SHORT: Record<string, string> = { so101: 'SO-101', go2: 'Go2', g1: 'G1', aloha: 'ALOHA' }
 
+export const ACTIVE_ROBOT = 'robotstudio_so101'
+
+export type Example = { label: string; text: string }
+
+export const EXAMPLES: Example[] = [
+  { label: 'Swing to head height', text: 'Swing the 200 g weight up to head height 6 times a minute for an hour.' },
+  { label: 'Raise the bag', text: 'Raise the 200 g bag to head height 8 times a minute for an hour.' },
+  { label: 'Raise the cup', text: 'Raise the 100 g cup to shoulder height 8 times a minute for 30 minutes.' },
+]
+
+export function examplesFor(query: string): Example[] {
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean)
+  return EXAMPLES.filter((example) => {
+    const said = `${example.label} ${example.text}`.toLowerCase()
+    return words.every((word) => said.includes(word))
+  })
+}
+
+export function robotTile(file: string, name: string, onUsb: boolean): { active: boolean; badge: string; alt: string } {
+  const active = file === ACTIVE_ROBOT
+  return { active, badge: active ? (onUsb ? 'USB' : 'Sim') : 'Coming soon', alt: active ? `${name} in MuJoCo` : `${name} in MuJoCo, coming soon` }
+}
+
 export function armChip(host: Host, robot: boolean, onUsb: boolean): string {
   if (host === 'cloud') return 'SO-101 in the sim'
   return robot ? 'desk-arm · SO-101' : onUsb ? 'SO-101 on USB' : 'Sim arm, no USB arm found'

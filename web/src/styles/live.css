@@ -164,7 +164,7 @@
   flex-direction: column;
   animation: msgin 0.32s var(--ease) both;
 }
-.app.st-motion .g-plan .spn {
+.app.st-motion .g-plan .step .spn {
   display: block;
 }
 .st-motion .view.sim {

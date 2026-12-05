@@ -989,6 +989,7 @@ class Session:
             return f"Read by {found.name}", f"{max(1, round(time.monotonic() - began))} s"
 
         def read_task() -> tuple[str, str]:
+            self._only_working_robot()
             spec = read.get("spec") or reader.read(self.request, self.cuts_at_c)
             spec = replace(spec, carry=reader.carries(self.request) or self.attached_kg > 0)
             judged = preflight.run(preflight.TaskFacts(spec, self.arm.family), (preflight.TASK,))
@@ -1020,6 +1021,11 @@ class Session:
         step("Gate", "The task, locked", self._lock_task)
         self._crew_done(job)
 
+    def _only_working_robot(self) -> None:
+        other = catalog.elsewhere(self.request)
+        if other is not None:
+            raise reader.NotUnderstood(f"Only the SO-101 arm works today. {other.display_name} has no motor or heat data in Qurie yet, so I can't plan or prove a task for it")
+
     def _crew_done(self, job: str) -> None:
         with self.lock:
             self._current(job)
@@ -1042,6 +1048,7 @@ class Session:
         got: dict = {}
 
         def scene() -> tuple[str, str]:
+            self._only_working_robot()
             got["read"] = read = motion.read(self.request, self.cuts_at_c, found, self.video is not None)
             if read.spec is None:
                 return "Not enough to pick a motion yet", "asked you"
