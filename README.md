@@ -78,7 +78,10 @@ Tries of one task are alike, so these are not 40 independent samples. The 1,000-
 
 ## What to look at
 
-- **A real hour on a real arm.** 60 minutes, 360 lifts, 39 °C at most: [chart](docs/result-shoulder.png).
+- **A real hour on a real arm.** 60 minutes, 360 lifts, 39 °C at most.
+
+  <img src="docs/result-shoulder.png" alt="Shoulder temperature on the real arm: with Qurie it ran 60 minutes and peaked at 39 °C; without Qurie it reached the 54 °C stop at 24.7 minutes" width="100%">
+
 - **Heat is measured, not guessed.** Each motor's heating and cooling are fitted from the arm's own readings: [src/soak/heat/fit.py](src/soak/heat/fit.py).
 - **Nothing reaches the arm without passing 1,000 worlds.** [src/soak/learn/gate.py](src/soak/learn/gate.py), and the run lock in [src/soak/server/session.py](src/soak/server/session.py).
 - **The model cannot slip in numbers or repeat a failed fix.** [src/soak/brain/advise.py](src/soak/brain/advise.py) and [src/soak/crew/motion.py](src/soak/crew/motion.py).
