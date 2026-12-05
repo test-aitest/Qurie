@@ -5,148 +5,101 @@
 
 # Qurie
 
-Qurie teaches a robot arm to repeat a task for a long time without its motors overheating, and proves it in a sim before the arm runs it.
+Qurie lets a robot arm repeat a task for an hour without its motors overheating.
 
-You write one sentence, like "Lift a 200 g weight 6 times a minute for an hour". Qurie then:
+You type one sentence, like "Lift a 200 g weight 6 times a minute for an hour." Qurie works out a plan, tests it in a simulator, and only then runs it on the real arm. It runs on a Mac or Linux and works with the SO-101 arm (6 Feetech STS3215 motors), or with a sim arm if you have no robot.
 
-1. Runs heat calibration on the arm. The arm repeats the task motion with the weight until a motor reaches the stop temperature, then folds and cools. Qurie measures how all 6 motors heat and cool, and fits the motors' thermal resistance and capacity.
-2. Learns the task in a heat-aware MuJoCo sim, on your Mac or on a cloud GPU on Modal. Each cycle the learned policy picks where to reach, how high to lift, how fast to move, how long to rest and the wrist angle.
-3. Checks the plan in 1,000 new sim worlds, with rooms from 20 to 32 °C and other weights, motors, supplies and delays. It passes only when 99% of the worlds hold the whole task and none reaches the stop temperature.
-4. Seals a prediction of the shoulder temperature with its sha256, and commits it to a local Git history before the run.
-5. Runs the plan on the arm and compares every move with a sim twin.
+A link to a hosted copy is shared on request.
 
-## What it does
+## Why it matters
 
-- Reads the motors of an SO-101 arm over USB (Feetech STS3215), or runs a sim arm that answers on the same bus when no arm is connected.
-- Brings a new arm into the sim. It finds each joint's limits, then nudges each joint 2° to check its direction, its pull against gravity and how fast it answers.
-- Carries a held weight. Say carry, or back and forth, in the sentence, or tell the screens how many grams are fixed to the gripper. Every path then leaves room for the load below the gripper. On a real arm with no weight fixed yet, heat calibration first moves without it, asks you to put it in the gripper, and checks that the motors feel it.
-- Learns in rounds. Each round learns, checks the result in a realistic sim with the arm's measured delay and sag, and changes one setting. It stops when 3 rounds in a row gain less than 2%, or when the task's budget is used.
-- Re-plans the live run each cycle. At the start of every cycle the policy reads the motor temperatures just measured on the arm and picks the next cycle from them.
-- Reuses heat values. If a real arm's heat values are from the same arm and less than 7 days old, a new task starts learning from them and skips heat calibration.
-- Keeps every job in its own folder under `jobs/`: the task, heat calibration, the 1,000-world check, the sealed prediction and the run. The folder is committed to a local Git history, so the prediction's commit comes before the run's.
+Small robot arms use cheap servo motors. Ask one to lift a weight again and again, and a motor gets hot. Then it gets weak or shuts itself off, often in the middle of the job. Today people guess: they slow the arm down or add rests and hope it is enough. Qurie measures how each motor heats and plans the work around it.
 
-## Memory and fix advice
+## How it works
 
-Qurie keeps what it learns about each arm as pages in `brain/`. There are pages for the robot, its joints, tasks, jobs, findings and fixes. A joint page holds its heat values from heat calibration. A job page says how the job ended. A finding says what a tuning round showed. A fix page says whether a lighter task held.
+<img src="docs/flow.svg" alt="Five steps: type one sentence, agree on the motion, heat calibration, learn in the sim and test in 1,000 worlds, run on the real arm" width="100%">
 
-A new task on an arm with history starts from the best settings learned before. `qurie_memory` and the screens tell what Qurie remembers. The pages follow a GBrain schema, and `qurie brain` shows how to open them in GBrain.
+1. **Type one sentence.** Say the weight, how often and for how long.
+2. **Agree on the motion.** An agent proposes a motion and plays it on a sim arm. If your words can mean two things, it shows choice A and choice B side by side. You pick one, ask for a change, or say yes.
+3. **Heat calibration.** The arm repeats that motion with the weight until a motor gets near its limit, then folds and cools. Qurie measures how each of the 6 motors heats up and cools down.
+4. **Learn in the sim.** A MuJoCo sim with that measured heat learns how fast to move and when to rest. Then the plan is tested in 1,000 new sim worlds, with rooms from 20 to 32 °C and different motors, weights and power supplies. At least 990 worlds must finish the whole task with no motor reaching the stop temperature.
+5. **Run on the real arm.** Before each lift, Qurie reads the motor temperatures and picks the next lift from them. It compares every move with the sim and stops if something is off.
 
-When learning stalls or the 1,000-world check fails, the agent reads numbered evidence from these pages and suggests one lighter task: less weight, fewer lifts a minute or fewer minutes. Each sentence cites its evidence. Qurie refuses a fix that asks for more than the request or repeats one that did not hold. Try the fix in the screens, with `qurie try-fix`, or with `qurie_try_fix`.
+<img src="docs/app-flow.gif" alt="The app: a sentence is typed, the agent shows choice A and choice B, one is picked, the motion is agreed and heat calibration is planned" width="100%">
 
-## Requirements
+## Results on a real arm
 
-- macOS on Apple silicon, or Linux
-- Python 3.12 and [uv](https://docs.astral.sh/uv/)
-- Optional: an SO-101 arm on USB
-- Optional: an agent CLI (Claude Code, Codex or Gemini CLI) to read sentences the fixed-form reader can't and to suggest fixes
-- Optional: a [Modal](https://modal.com) account with a payment method, to learn on a cloud GPU or with no computer attached
+Measured on one SO-101 arm holding 200 g, on one day.
 
-## Start
+<img src="docs/result-shoulder.png" alt="Shoulder temperature: without Qurie it reached the 54 °C stop at 24.7 minutes; with Qurie it ran 60 minutes and peaked at 39 °C" width="100%">
+
+| | Without Qurie | With Qurie |
+| --- | --- | --- |
+| Motion | Up and down, 15 times a minute, no rests | Qurie's plan: 6 times a minute, with rests, re-planned from temperature |
+| How long it ran | 24.7 minutes, then the shoulder reached the 54 °C stop | 60 minutes, never stopped |
+| Lifts | 370 | 360 |
+| Hottest shoulder reading | 55 °C | 39 °C |
+
+- Both did about the same number of lifts. Without Qurie the arm had to stop at 24.7 minutes and cool down before it could go on. With Qurie it ran the full hour and no one touched it.
+- Qurie predicted the shoulder would warm by 12.3 °C over the hour. It warmed by 10.0 °C. The prediction was off by 1.3 °C on average and 2.3 °C at most. It guessed too hot, not too cool, which is the safe side.
+- A harder motion, using the whole arm 20 times a minute, made the shoulder too weak to lift after 15.7 minutes without Qurie. A person had to hold the arm. Qurie refused that speed before moving, because the joints would have had to turn faster than the motors allow.
+- A fairer test ran Qurie's own 6-a-minute path but without reading the temperatures. It stopped at 22.5 minutes because the power dropped, not because of heat. By then the elbow was at 49 °C and still rising. In [this chart](docs/result-same-plan.png), everything after 22.5 minutes is an estimate, not a measurement.
+
+Limits: this is one arm, one weight and one run of each kind. In the fair test the run without Qurie started 3 to 4 °C warmer, because the room was warmer.
+
+## The agent, and what code checks
+
+The agent is a language model you already use: Claude Code, Codex, Gemini CLI, or Gemini on Vertex AI. It has three jobs. It reads your sentence into numbers. It proposes the motion, gives a reason for each angle, and asks A or B when your words allow two. When learning gets stuck or the 1,000-world test fails, it suggests one lighter task.
+
+Code checks everything it says:
+
+- **Numbers come from code.** Temperatures, test results and predictions are written by code. The model never writes a number into the record.
+- **Motions are checked.** Code refuses a motion that is faster than the motors allow, or that takes the weight too close to the desk.
+- **A fix counts only after it passes 1,000 worlds.** Each sentence of a fix must point to numbered evidence. Code throws out a fix that asks for more than you did, or repeats one that already failed.
+- **The real arm moves only after two clicks by a person:** one to start heat calibration and one to start the run. The run stays locked until the plan passes the 1,000-world test.
+- **The prediction is sealed first.** It is saved with its sha256 and committed to a local Git history before the run starts, so it cannot be changed afterwards.
+- **A watchdog can stop the arm** at the stop temperature, below 10.5 V, after 3 missed replies, or when a joint is 10° away from the sim.
+
+## Memory
+
+Qurie keeps what it learns about each arm as a small map of facts. Each fact has a type: arm, motor, task, run, finding or fix, and the facts link to each other. They are kept as GBrain pages. A new task on the same arm starts from what worked before, and a fix that failed is not offered again.
+
+<img src="docs/memory.svg" alt="Memory test: raw logs used 49,383 input tokens and repeated a failed fix 0 of 40 times; the typed evidence bundle used 25,396 tokens and repeated 9 of 40; no memory used 25,271 tokens and repeated 14 of 40" width="100%">
+
+In a test, the same model got 4 stuck tasks, 10 tries each, with three kinds of memory. Raw log files stopped it from repeating a failed fix (0 of 40) but cost about twice the tokens. The typed evidence bundle did not help much yet (9 of 40, against 14 of 40 with no memory). It reads only fixes that are settled, and that day's fixes were not settled yet. The next step is to let it read pass and fail results from the run pages too. We could not finish checking these fixes in 1,000 worlds, because the cloud runs hit their spending limit.
+
+## What to look at
+
+- **A real hour on a real arm.** 60 minutes, 360 lifts, 39 °C at most: [chart](docs/result-shoulder.png).
+- **Heat is measured, not guessed.** Each motor's heating and cooling are fitted from the arm's own readings: [src/soak/heat/fit.py](src/soak/heat/fit.py).
+- **Nothing reaches the arm without passing 1,000 worlds.** [src/soak/learn/gate.py](src/soak/learn/gate.py), and the run lock in [src/soak/server/session.py](src/soak/server/session.py).
+- **The model cannot slip in numbers or repeat a failed fix.** [src/soak/brain/advise.py](src/soak/brain/advise.py) and [src/soak/crew/motion.py](src/soak/crew/motion.py).
+- **Every lift is re-planned from measured temperatures.** [src/soak/live.py](src/soak/live.py).
+
+## Run it
+
+You need macOS on Apple silicon or Linux, Python 3.12 and [uv](https://docs.astral.sh/uv/).
+
+**With no robot.** Qurie uses a sim arm that answers like the real one.
 
 ```sh
+git clone https://github.com/test-aitest/Qurie.git
+cd Qurie
 uv run qurie doctor
 uv run qurie serve
 ```
 
-`qurie serve` opens the screens in your browser. Without an arm on USB it uses the sim arm. The old command name `soak` still works.
+`qurie serve` opens the app in your browser. Type a sentence and follow the screens. To let an agent read free-form sentences and propose motions, install Claude Code, Codex or Gemini CLI first. Without one, Qurie reads sentences like the example above and starts from a standard motion.
 
-## Use it from an agent
+**With a real SO-101.**
 
-The skill in `skills/qurie/SKILL.md` shows an agent how to drive Qurie from the shell:
+1. Build the SO-101 follower arm the LeRobot way, with motor IDs 1 to 6.
+2. Clamp it to the desk. Plug in its 12 V power and its USB cable.
+3. Run `uv run qurie serve`. Qurie finds the arm, reads its 6 motors and walks you through bringing it in.
+4. Put the weight in the gripper when it asks. The arm moves only when you click, so keep your hands away while it moves.
 
-```sh
-uv run qurie status
-uv run qurie task "Lift a 200 g weight 6 times a minute for an hour." --wait
-uv run qurie heat --wait
-uv run qurie learn --wait
-uv run qurie run --wait
-```
-
-The last line of `qurie status` starts with `Next:` and says what to do. `qurie stop`, `qurie resume` and `qurie fold --wait` stop, resume and fold the arm.
-
-`qurie mcp` serves the same session over MCP on stdio. Its tools are `qurie_status`, `qurie_task`, `qurie_heat_test`, `qurie_learn`, `qurie_try_fix`, `qurie_memory`, `qurie_run`, `qurie_fold`, `qurie_stop` and `qurie_resume`.
-
-```sh
-claude mcp add qurie -- uv run --directory /path/to/qurie qurie mcp
-codex mcp add qurie -- uv run --directory /path/to/qurie qurie mcp
-```
-
-`qurie serve` also answers MCP over HTTP at `/mcp`, with the launch token as a bearer token.
-
-## Learn on a cloud GPU
-
-```sh
-uv run modal setup
-QURIE_COMPUTE=gpu uv run qurie serve
-```
-
-With `QURIE_COMPUTE=gpu`, learning runs 8,192 sim arms at once with MuJoCo Warp on an NVIDIA L40S in a Modal Sandbox. It runs on your own Modal account and is billed by the second. The box gets only the task, the heat values and the learning settings, and has no network. The 1,000-world check runs on Modal CPUs. Stop turns the boxes off. Set `QURIE_TASK_BUDGET_USD` to cap one task, and a budget in Modal to cap the account.
-
-## Learn with no computer attached
-
-```sh
-uv run qurie away start "Lift a 200 g weight 6 times a minute for an hour."
-uv run qurie away fetch
-```
-
-`qurie away start` packs the arm's saved record and the memory and sends them to a Modal function. There it plans, learns on Modal GPUs and runs the 1,000-world check, using the arm's saved heat values instead of heat calibration. It goes on after this computer sleeps or goes offline. The arm must have been connected once, and its heat values must be from the last 7 days.
-
-`qurie away fetch` brings back the last run started from this computer, or the run you name. It prints how many worlds held and puts the plan in `jobs/`. While the run is still learning, it says so and exits with code 2.
-
-To run a fetched plan, connect the arm and start `qurie serve`. The app's `reopen` action opens the job you name, or without one the newest plan that passed the 1,000-world check. It checks the policy file's sha256 and loads the task, the check and the sealed prediction. The arm stays still until you start the run.
-
-```sh
-uv run python -c "from soak import client; from soak.settings import Settings; client.Client.connect(Settings.from_env()).act('reopen', job='<job>')"
-```
-
-## Settings
-
-| Variable | Values | Default |
-| --- | --- | --- |
-| `QURIE_HOME` | folder for the robot, jobs, policies and memory | `.qurie` |
-| `QURIE_ARM` | `auto`, `sim`, `sim-real` (a sim arm with the real arm's delay, sag, current and temperature readings), `real` | `auto` |
-| `QURIE_AGENT` | `auto`, `claude`, `codex`, `gemini`, `vertex` (Gemini on Vertex AI), `none` | `auto` |
-| `QURIE_HOST` | address for the screens | `127.0.0.1` |
-| `QURIE_PORT` | port for the screens | `8765` |
-| `QURIE_COMPUTE` | `mac`, `gpu` | `mac` |
-| `QURIE_LOGIN` | `local` (this computer, with a launch token), `open` (anyone with the address, each with their own budget) | `local` |
-| `QURIE_BUDGET_USD` | cloud spend for each person when `open` | `5` |
-| `QURIE_MONTH_USD` | cloud spend for everyone in a month when `open` | `25` |
-| `QURIE_TASK_BUDGET_USD` | cloud spend for one task | no cap |
-| `QURIE_ROUNDS` | most learning rounds for a task | `8` |
-| `QURIE_CHECK_WORLDS` | sim worlds in each round's check | `128` |
-| `QURIE_FINAL_ROUND` | `0` skips the last round, which learns the best settings again with 8,192 worlds on the GPU | `1` |
-| `QURIE_VERTEX_MODEL` | Gemini model that reads the task with `vertex` | `gemini-3.8-flash` |
-| `QURIE_ADVISE_MODELS` | Gemini models that suggest fixes with `vertex`, comma-separated | `gemini-4-carbon,gemini-4-neon` |
-
-Each setting is still read under its old `SOAK_` name when the `QURIE_` one is not set. If a `.soak` folder exists and `.qurie` does not, Qurie keeps using `.soak`.
-
-## Safety
-
-- Nothing moves until you start it. The arm moves only when you start a step: bringing in a new arm, heat calibration, the run or a fold. Clamp a real arm to the desk first.
-- The stop temperature is 10 °C under the temperature at which the motors cut their power, which Qurie reads from the motors.
-- Before heat calibration and the run, a preflight check reads the arm. It refuses to start if a motor does not answer, the supply is under 10.5 V, a motor is still warm, the arm is not at rest, or the path with a held weight comes too close to the desk.
-- Heat calibration stops warming when a motor reaches the stop temperature, then folds the arm and lets it cool.
-- During the run a watchdog stops and holds the arm when a motor stays at the stop temperature for 2 s, the supply drops under 10.5 V, the arm misses or garbles 3 replies in a row, or a joint is 10° off the sim. When a joint stalls or pushes against something, it stops and folds the arm back.
-- The run is locked until the plan passes the 1,000-world check.
-- While a real arm is powered, a separate sentinel process watches the app. If the app stops answering for 2 s or quits, the sentinel ends it, folds the arm back along the path it came, turns the motors off at rest and shows a notification. If it cannot fold the arm, it holds it.
-- Stop, or Esc, stops heat calibration, the learning or the run at any time and holds the arm where it is. Fold moves the arm to rest and turns the motors off.
-- Contact is caught only from the motors' load and lag. It has not been tried with a hand reaching in, so keep hands away while the arm moves.
-
-## Build the screens
-
-The built screens ship in `src/soak/webui`. To rebuild them:
-
-```sh
-cd web
-bun install
-bun run build
-```
-
-## Robot model
-
-The SO-101 model comes from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie), pinned to one version and checked by sha256, under its own license.
+Learning runs on your own computer. A cloud GPU on Modal is optional. See [docs/usage.md](docs/usage.md) for agents and MCP, the cloud options, the settings and the full safety rules.
 
 ## License
 
-Qurie is licensed under the [Apache License 2.0](LICENSE). See also [NOTICE](NOTICE). The fonts, libraries, robot images and logos from others are listed with their licenses in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Qurie is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the fonts, libraries, robot images and logos from others.
