@@ -833,6 +833,8 @@ class Session:
         text = str(payload.get("text", "")).strip()
         if not text:
             raise ValueError("Type what the robot should do")
+        if self.stage != "home":
+            self._act_new({})
         facts = None
         if payload.get("video"):
             try:
@@ -1399,13 +1401,21 @@ class Session:
         self.driven.set()
         try:
             last = time.monotonic()
+            owed = 0.0
             while not heat.finished and not self.halt.is_set() and self.job == job:
                 time.sleep(max(0.0, interval - (time.monotonic() - last)))
                 now = time.monotonic()
                 with self.lock:
                     if self.halt.is_set():
                         break
-                    heat.tick(min((now - last) * SIM_SPEED, 1.0) if sim else now - last)
+                    if sim:
+                        owed = min(owed + (now - last) * SIM_SPEED, 1.0)
+                        steps = int(owed / TEST_STEP_S + 1e-9)
+                        owed -= steps * TEST_STEP_S
+                        if steps:
+                            heat.tick(steps * TEST_STEP_S)
+                    else:
+                        heat.tick(now - last)
                 last = now
                 self.changed(force=False)
         finally:

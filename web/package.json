@@ -7,7 +7,10 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "typecheck": "tsc -b",
+    "test": "bun test ./unit ./unit-nav",
+    "e2e": "playwright test && playwright test -c playwright.bring.config.ts && playwright test -c playwright.fix.config.ts && playwright test -c playwright.nav.config.ts && playwright test -c playwright.open.config.ts && playwright test -c playwright.setup.config.ts && playwright test -c playwright.disabled.config.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",

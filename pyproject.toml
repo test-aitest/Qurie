@@ -41,6 +41,9 @@ dev = [
     "ruff>=0.17.6",
 ]
 
+[tool.pytest]
+testpaths = ["tests"]
+
 [tool.ruff]
 line-length = 200
 target-version = "py312"

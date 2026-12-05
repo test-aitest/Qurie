@@ -111,6 +111,8 @@ uv run qurie serve
 
 Learning runs on your own computer. A cloud GPU on Modal is optional. See [docs/usage.md](docs/usage.md) for agents and MCP, the cloud options, the settings and the full safety rules.
 
+**Tests.** Run `uv run pytest -q` for the Python tests, then `bun install`, `bun run test` and `bun run e2e` in `web/` for the screens (the e2e tests drive Google Chrome against the sim arm).
+
 ## License
 
 Qurie is licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the fonts, libraries, robot images and logos from others.
