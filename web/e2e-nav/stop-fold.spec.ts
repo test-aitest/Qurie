@@ -3,13 +3,13 @@ import { join } from 'node:path'
 import { expect, type Page, test } from '@playwright/test'
 
 const TASK = 'Lift a 200 g weight 6 times a minute for an hour. It must not overheat.'
-const SHOTS = process.env.SOAK_NAV_SHOTS ?? 'shots-nav'
+const SHOTS = process.env.QURIE_NAV_SHOTS ?? 'shots-nav'
 const errors: string[] = []
 
 type State = { stage: string; test: { clock_s: number } | null; fold: { state: string; done_share: number } | null }
 
 function token(): string {
-  return JSON.parse(readFileSync(join(process.env.SOAK_E2E_HOME as string, 'server.json'), 'utf8')).token
+  return JSON.parse(readFileSync(join(process.env.QURIE_E2E_HOME as string, 'server.json'), 'utf8')).token
 }
 
 async function open(page: Page) {

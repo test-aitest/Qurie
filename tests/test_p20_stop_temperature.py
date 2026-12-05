@@ -4,16 +4,16 @@ import numpy as np
 import pytest
 from conftest import TASK
 
-from soak import live
-from soak.arm import preflight, quirks
-from soak.arm.families import FEETECH_STS
-from soak.heat.run import HeatTest
-from soak.learn import gate
-from soak.learn.ppo import PPOConfig, Trainer
-from soak.server.hub import Hub
-from soak.server.session import Session
-from soak.sim import so101, task
-from soak.sim.worlds import ACTION_SIZE, OBS_SIZE
+from qurie import live
+from qurie.arm import preflight, quirks
+from qurie.arm.families import FEETECH_STS
+from qurie.heat.run import HeatTest
+from qurie.learn import gate
+from qurie.learn.ppo import PPOConfig, Trainer
+from qurie.server.hub import Hub
+from qurie.server.session import Session
+from qurie.sim import so101, task
+from qurie.sim.worlds import ACTION_SIZE, OBS_SIZE
 
 LOSS = quirks.SO101_REAL.torque_loss_per_c
 CUTS_C = 70.0

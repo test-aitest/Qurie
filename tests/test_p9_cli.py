@@ -3,7 +3,7 @@ import stat
 
 from conftest import TASK, free_port
 
-from soak import cli, client
+from qurie import cli, client
 
 
 def test_announce_is_private_and_forget_removes_it(settings):
@@ -15,13 +15,13 @@ def test_announce_is_private_and_forget_removes_it(settings):
 
 
 def test_status_without_a_server_says_how_to_start(settings, monkeypatch, capsys):
-    monkeypatch.setenv("SOAK_HOME", str(settings.home))
+    monkeypatch.setenv("QURIE_HOME", str(settings.home))
     assert cli.main(["status"]) == 1
     assert "qurie serve" in capsys.readouterr().err
 
 
 def test_a_stale_announcement_is_treated_as_not_running(settings, monkeypatch, capsys):
-    monkeypatch.setenv("SOAK_HOME", str(settings.home))
+    monkeypatch.setenv("QURIE_HOME", str(settings.home))
     client.announce(settings, f"http://127.0.0.1:{free_port()}", "old")
     assert cli.main(["status"]) == 1
     assert "qurie serve" in capsys.readouterr().err

@@ -1,10 +1,10 @@
 # Third-party notices
 
-Qurie is licensed under the Apache License 2.0 (see `LICENSE`). This repository and the built screens in `src/soak/webui` also include the third-party material below. Each item keeps its own license. The license texts are at the end of this file.
+Qurie is licensed under the Apache License 2.0 (see `LICENSE`). This repository and the built screens in `backend/qurie/webui` also include the third-party material below. Each item keeps its own license. The license texts are at the end of this file.
 
 ## Fonts
 
-The built screens bundle these fonts as `.woff` and `.woff2` files in `src/soak/webui/assets`, taken from the Fontsource packages named below.
+The built screens bundle these fonts as `.woff` and `.woff2` files in `backend/qurie/webui/assets`, taken from the Fontsource packages named below.
 
 | Font | Files | Package | License | Copyright |
 | --- | --- | --- | --- | --- |
@@ -13,7 +13,7 @@ The built screens bundle these fonts as `.woff` and `.woff2` files in `src/soak/
 
 ## JavaScript in the built screens
 
-`src/soak/webui/assets/index-*.js` is built from `web/` with Vite and includes code from:
+`backend/qurie/webui/assets/index-*.js` is built from `web/` with Vite and includes code from:
 
 | Library | Version | License | Copyright |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ The built screens bundle these fonts as `.woff` and `.woff2` files in `src/soak/
 
 ## Robot images
 
-`web/public/robots/*.webp`, copied to `src/soak/webui/robots/`, are renders of robot models from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) at commit `79a68d43c43bf2a2b281495be4c0fe7759506db2`, the commit pinned by the `mujoco-menagerie` 2026.11.4 Python package. The model files themselves are not in this repository.
+`web/public/robots/*.webp`, copied to `backend/qurie/webui/robots/`, are renders of robot models from [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) at commit `79a68d43c43bf2a2b281495be4c0fe7759506db2`, the commit pinned by the `mujoco-menagerie` 2026.11.4 Python package. The model files themselves are not in this repository.
 
 | Image | Model | License | Copyright |
 | --- | --- | --- | --- |
@@ -51,7 +51,7 @@ Qurie does not store the SO-101 model. At run time it downloads `robotstudio_so1
 | `logos/nvidia.svg` | NVIDIA, shown for Isaac Sim | NVIDIA Corporation |
 | `mujoco.svg` | MuJoCo | Google DeepMind |
 
-The files are in `web/public/` and are copied to `src/soak/webui/`. These names and logos are trademarks of their owners. Qurie uses them only to name the service or tool a screen connects to. Qurie is not affiliated with or endorsed by these owners, and the Apache License 2.0 of Qurie does not cover these marks.
+The files are in `web/public/` and are copied to `backend/qurie/webui/`. These names and logos are trademarks of their owners. Qurie uses them only to name the service or tool a screen connects to. Qurie is not affiliated with or endorsed by these owners, and the Apache License 2.0 of Qurie does not cover these marks.
 
 The drawings in `claude.svg`, `codex.svg`, `gemini.svg` and `nvidia.svg` come from [Lobe Icons](https://github.com/lobehub/lobe-icons), MIT License, Copyright (c) 2023 LobeHub.
 

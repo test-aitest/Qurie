@@ -5,5 +5,5 @@
 !LICENSE
 !NOTICE
 !THIRD_PARTY_NOTICES.md
-!src/
-src/**/__pycache__
+!backend/
+backend/**/__pycache__

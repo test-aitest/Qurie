@@ -4,12 +4,12 @@ import mujoco
 import numpy as np
 import pytest
 
-from soak.arm import guard, home
-from soak.arm.arm import JUMP_RAD, SLOW_RAD_S
-from soak.arm.sim_arm import SO101_REAL, SimArm
-from soak.heat import fit, plan
-from soak.heat.run import CHECK_CYCLES, READ_S, STEP_S, WEIGHT, HeatTest
-from soak.sim import so101, task
+from qurie.arm import guard, home
+from qurie.arm.arm import JUMP_RAD, SLOW_RAD_S
+from qurie.arm.sim_arm import SO101_REAL, SimArm
+from qurie.heat import fit, plan
+from qurie.heat.run import CHECK_CYCLES, READ_S, STEP_S, WEIGHT, HeatTest
+from qurie.sim import so101, task
 
 SPEC = task.Spec(cube_kg=0.2)
 CUTS_C = 70.0

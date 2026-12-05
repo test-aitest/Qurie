@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import { defineConfig } from '@playwright/test'
 
 const port = 8794
-process.env.SOAK_E2E_HOME ??= join(tmpdir(), `soak-fix-${process.pid}`)
+process.env.QURIE_E2E_HOME ??= join(tmpdir(), `qurie-fix-${process.pid}`)
 
 export default defineConfig({
   testDir: 'e2e-fix',
@@ -17,6 +17,6 @@ export default defineConfig({
     url: `http://127.0.0.1:${port}/api/health`,
     reuseExistingServer: false,
     timeout: 60_000,
-    env: { SOAK_HOME: process.env.SOAK_E2E_HOME, SOAK_ARM: 'sim', SOAK_AGENT: 'none', PYTHONUNBUFFERED: '1' },
+    env: { QURIE_HOME: process.env.QURIE_E2E_HOME, QURIE_ARM: 'sim', QURIE_AGENT: 'none', PYTHONUNBUFFERED: '1' },
   },
 })

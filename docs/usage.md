@@ -53,7 +53,7 @@ This also needs a Modal account. `qurie away start` packs the arm's saved record
 To run a fetched plan, connect the arm and start `qurie serve`. The app's `reopen` action opens the job you name, or without one the newest plan that passed the 1,000-world check. It checks the policy file's sha256 and loads the task, the check and the sealed prediction. The arm stays still until you start the run.
 
 ```sh
-uv run python -c "from soak import client; from soak.settings import Settings; client.Client.connect(Settings.from_env()).act('reopen', job='<job>')"
+uv run python -c "from qurie import client; from qurie.settings import Settings; client.Client.connect(Settings.from_env()).act('reopen', job='<job>')"
 ```
 
 ## Settings
@@ -76,8 +76,6 @@ uv run python -c "from soak import client; from soak.settings import Settings; c
 | `QURIE_VERTEX_MODEL` | Gemini model that reads the task with `vertex` | `gemini-3.8-flash` |
 | `QURIE_ADVISE_MODELS` | Gemini models that suggest fixes with `vertex`, comma-separated | `gemini-4-carbon,gemini-4-neon` |
 
-Each setting is still read under its old `SOAK_` name when the `QURIE_` one is not set. If a `.soak` folder exists and `.qurie` does not, Qurie keeps using `.soak`.
-
 ## Safety
 
 - Nothing moves until you start it. The arm moves only when you start a step: bringing in a new arm, heat calibration, the run or a fold. Clamp a real arm to the desk first.
@@ -92,7 +90,7 @@ Each setting is still read under its old `SOAK_` name when the `QURIE_` one is n
 
 ## Build the screens
 
-The built screens ship in `src/soak/webui`. To rebuild them:
+The built screens ship in `backend/qurie/webui`. To rebuild them:
 
 ```sh
 cd web

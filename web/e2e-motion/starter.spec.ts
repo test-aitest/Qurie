@@ -7,7 +7,7 @@ const FIRST = 'Swing the 200 g weight up to head height 6 times a minute for an 
 const SECOND = 'Raise the 200 g bag to head height 8 times a minute for an hour.'
 
 function token(): string {
-  return JSON.parse(readFileSync(join(process.env.SOAK_E2E_HOME as string, 'server.json'), 'utf8')).token
+  return JSON.parse(readFileSync(join(process.env.QURIE_E2E_HOME as string, 'server.json'), 'utf8')).token
 }
 
 async function home(page: Page) {

@@ -50,19 +50,19 @@ Limits: this is one arm, one weight and one run of each kind. In the fair test t
 
 ## The crew: who does what
 
-The line is run by code ([server/session.py](src/soak/server/session.py)). A language model you already use (Claude Code, Codex, Gemini CLI, or Gemini on Vertex AI) fills three roles. Code fills the rest and checks the model's work.
+The line is run by code ([server/session.py](backend/qurie/server/session.py)). A language model you already use (Claude Code, Codex, Gemini CLI, or Gemini on Vertex AI) fills three roles. Code fills the rest and checks the model's work.
 
 | Role | What it does | Model or code | Where | What checks it |
 | --- | --- | --- | --- | --- |
-| Reader | Turns your sentence into the weight, how often and how long | Code first, a model if needed | [crew/reader.py](src/soak/crew/reader.py), [crew/agent.py](src/soak/crew/agent.py) | Each number must be in a set range |
-| Motion proposer | Proposes the motion with a reason for each angle, asks A or B, can read a short video | Model | [crew/motion.py](src/soak/crew/motion.py), [crew/video.py](src/soak/crew/video.py) | Code refuses a motion too fast for the motors or too close to the desk. You say yes |
-| Setup | Finds the arm's joint limits and directions, and checks the arm before heat calibration and the run | Code | [arm/setup.py](src/soak/arm/setup.py), [arm/preflight.py](src/soak/arm/preflight.py) | Will not start with a silent motor, under 10.5 V, a warm motor or an arm not at rest |
-| Heat test | Runs heat calibration and fits how each motor heats and cools | Code | [heat/run.py](src/soak/heat/run.py), [heat/fit.py](src/soak/heat/fit.py) | Fits on the first 40% of the readings, checks on the rest |
-| Coach | Learns with PPO in the sim, round by round, changing one setting each round | Code | [learn/coach.py](src/soak/learn/coach.py), [learn/tune.py](src/soak/learn/tune.py) | Each round is scored in a sim with the arm's measured delay and sag. Stops after 3 rounds under 2% better |
-| Gate | Runs the 1,000-world test, makes the prediction and seals it | Code | [learn/gate.py](src/soak/learn/gate.py) | 990 of 1,000 must hold and none may reach the stop temperature, or the run stays locked |
-| Fix advisor | Suggests one lighter task when learning stalls or the test fails | Model | [brain/advise.py](src/soak/brain/advise.py) | Every sentence must cite evidence. No more than you asked, no repeat of a failed fix, then 1,000 worlds |
-| Live run | Runs on the arm, re-plans each lift from motor heat, compares each move with the sim | Code | [live.py](src/soak/live.py), [arm/guard.py](src/soak/arm/guard.py), [arm/sentinel.py](src/soak/arm/sentinel.py) | Stops at the stop temperature, under 10.5 V, after 3 missed replies, or 10° off the sim |
-| Keeper | Commits each job to local Git twice and writes the memory pages | Code | [ledger.py](src/soak/ledger.py), [brain/](src/soak/brain) | A fix is marked held or failed only from a test result |
+| Reader | Turns your sentence into the weight, how often and how long | Code first, a model if needed | [crew/reader.py](backend/qurie/crew/reader.py), [crew/agent.py](backend/qurie/crew/agent.py) | Each number must be in a set range |
+| Motion proposer | Proposes the motion with a reason for each angle, asks A or B, can read a short video | Model | [crew/motion.py](backend/qurie/crew/motion.py), [crew/video.py](backend/qurie/crew/video.py) | Code refuses a motion too fast for the motors or too close to the desk. You say yes |
+| Setup | Finds the arm's joint limits and directions, and checks the arm before heat calibration and the run | Code | [arm/setup.py](backend/qurie/arm/setup.py), [arm/preflight.py](backend/qurie/arm/preflight.py) | Will not start with a silent motor, under 10.5 V, a warm motor or an arm not at rest |
+| Heat test | Runs heat calibration and fits how each motor heats and cools | Code | [heat/run.py](backend/qurie/heat/run.py), [heat/fit.py](backend/qurie/heat/fit.py) | Fits on the first 40% of the readings, checks on the rest |
+| Coach | Learns with PPO in the sim, round by round, changing one setting each round | Code | [learn/coach.py](backend/qurie/learn/coach.py), [learn/tune.py](backend/qurie/learn/tune.py) | Each round is scored in a sim with the arm's measured delay and sag. Stops after 3 rounds under 2% better |
+| Gate | Runs the 1,000-world test, makes the prediction and seals it | Code | [learn/gate.py](backend/qurie/learn/gate.py) | 990 of 1,000 must hold and none may reach the stop temperature, or the run stays locked |
+| Fix advisor | Suggests one lighter task when learning stalls or the test fails | Model | [brain/advise.py](backend/qurie/brain/advise.py) | Every sentence must cite evidence. No more than you asked, no repeat of a failed fix, then 1,000 worlds |
+| Live run | Runs on the arm, re-plans each lift from motor heat, compares each move with the sim | Code | [live.py](backend/qurie/live.py), [arm/guard.py](backend/qurie/arm/guard.py), [arm/sentinel.py](backend/qurie/arm/sentinel.py) | Stops at the stop temperature, under 10.5 V, after 3 missed replies, or 10° off the sim |
+| Keeper | Commits each job to local Git twice and writes the memory pages | Code | [ledger.py](backend/qurie/ledger.py), [brain/](backend/qurie/brain) | A fix is marked held or failed only from a test result |
 
 The model never writes a temperature, a test result or a prediction into the record. The real arm moves only after two clicks by a person: one to start heat calibration and one to start the run.
 
@@ -82,10 +82,10 @@ Tries of one task are alike, so these are not 40 independent samples. The 1,000-
 
   <img src="docs/result-shoulder.png" alt="Shoulder temperature on the real arm: with Qurie it ran 60 minutes and peaked at 39 °C; without Qurie it reached the 54 °C stop at 24.7 minutes" width="100%">
 
-- **Heat is measured, not guessed.** Each motor's heating and cooling are fitted from the arm's own readings: [src/soak/heat/fit.py](src/soak/heat/fit.py).
-- **Nothing reaches the arm without passing 1,000 worlds.** [src/soak/learn/gate.py](src/soak/learn/gate.py), and the run lock in [src/soak/server/session.py](src/soak/server/session.py).
-- **The model cannot slip in numbers or repeat a failed fix.** [src/soak/brain/advise.py](src/soak/brain/advise.py) and [src/soak/crew/motion.py](src/soak/crew/motion.py).
-- **Every lift is re-planned from measured temperatures.** [src/soak/live.py](src/soak/live.py).
+- **Heat is measured, not guessed.** Each motor's heating and cooling are fitted from the arm's own readings: [backend/qurie/heat/fit.py](backend/qurie/heat/fit.py).
+- **Nothing reaches the arm without passing 1,000 worlds.** [backend/qurie/learn/gate.py](backend/qurie/learn/gate.py), and the run lock in [backend/qurie/server/session.py](backend/qurie/server/session.py).
+- **The model cannot slip in numbers or repeat a failed fix.** [backend/qurie/brain/advise.py](backend/qurie/brain/advise.py) and [backend/qurie/crew/motion.py](backend/qurie/crew/motion.py).
+- **Every lift is re-planned from measured temperatures.** [backend/qurie/live.py](backend/qurie/live.py).
 
 ## Run it
 

@@ -4,8 +4,8 @@ from pathlib import Path
 import anyio
 import yaml
 
-from soak import cli, mcp_server
-from soak.settings import Settings
+from qurie import cli, mcp_server
+from qurie.settings import Settings
 
 SKILL = Path(__file__).resolve().parents[1] / "skills" / "qurie" / "SKILL.md"
 

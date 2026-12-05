@@ -2,8 +2,8 @@ import time
 
 from fastapi.testclient import TestClient
 
-from soak import doctor
-from soak.server.app import create_app
+from qurie import doctor
+from qurie.server.app import create_app
 
 
 def test_doctor_runs_every_check_in_table_order_within_a_second(settings):

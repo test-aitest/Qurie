@@ -5,10 +5,10 @@ from dataclasses import replace
 
 from fastapi.testclient import TestClient
 
-from soak import doctor
-from soak.crew import agent
-from soak.limits import Quota
-from soak.server.app import create_app
+from qurie import doctor
+from qurie.crew import agent
+from qurie.limits import Quota
+from qurie.server.app import create_app
 
 SERVER_ROWS = ("Python", "Free disk", "Screens", "Compute", "Cloud GPU")
 
@@ -20,7 +20,7 @@ def _open(settings, **changes):
     return app, client
 
 
-def test_a_served_soak_shows_the_sim_the_models_the_reader_and_the_arm(settings):
+def test_a_served_qurie_shows_the_sim_the_models_the_reader_and_the_arm(settings):
     _, client = _open(settings, agent="vertex")
     body = client.get("/api/doctor").json()
     rows = [(row["name"], row["status"], row["detail"]) for row in body["checks"]]
@@ -32,7 +32,7 @@ def test_a_served_soak_shows_the_sim_the_models_the_reader_and_the_arm(settings)
     ]
 
 
-def test_a_served_soak_never_shows_the_server_itself(settings):
+def test_a_served_qurie_never_shows_the_server_itself(settings):
     _, client = _open(settings, agent="vertex")
     body = client.get("/api/doctor").json()
     text = json.dumps(body)
@@ -69,7 +69,7 @@ def test_the_home_shows_the_learning_panel_when_learning_runs_on_the_server(sett
     assert client.get("/api/doctor").json()["usage"] is None
 
 
-def test_a_signed_in_soak_shows_its_5_dollars_and_only_a_local_one_has_no_limits(settings):
+def test_a_signed_in_qurie_shows_its_5_dollars_and_only_a_local_one_has_no_limits(settings):
     app = create_app(replace(settings, login="workos", agent="none"), token="unused")
     try:
         usage = app.state.rooms.get("user_01A").session.quota.summary()
@@ -79,12 +79,12 @@ def test_a_signed_in_soak_shows_its_5_dollars_and_only_a_local_one_has_no_limits
     assert Quota.unlimited().summary() is None
 
 
-def test_without_a_model_soak_reads_set_phrases_itself(settings):
+def test_without_a_model_qurie_reads_set_phrases_itself(settings):
     rows = {row.name: row for row in doctor.served(replace(settings, login="workos", agent="none"))}
     assert (rows["Reading"].status, rows["Reading"].detail) == ("ok", "Qurie")
 
 
-def test_a_soak_on_this_computer_still_checks_this_computer(settings):
+def test_a_qurie_on_this_computer_still_checks_this_computer(settings):
     client = TestClient(create_app(settings, token="t0k"))
     body = client.get("/api/doctor", headers={"Authorization": "Bearer t0k"}).json()
     assert [row["name"] for row in body["checks"]] == [name for name, _ in doctor.CHECKS]

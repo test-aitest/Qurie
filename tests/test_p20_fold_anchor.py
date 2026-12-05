@@ -7,13 +7,13 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from soak.arm import home_pose, quirks, sentinel
-from soak.arm.guard import FOLD, Follow
-from soak.arm.home import STEP_S, FoldBack, Trail
-from soak.arm.limits import model_limits
-from soak.arm.sim_arm import SimArm
-from soak.heat import plan
-from soak.sim import so101, task
+from qurie.arm import home_pose, quirks, sentinel
+from qurie.arm.guard import FOLD, Follow
+from qurie.arm.home import STEP_S, FoldBack, Trail
+from qurie.arm.limits import model_limits
+from qurie.arm.sim_arm import SimArm
+from qurie.heat import plan
+from qurie.sim import so101, task
 
 LOG = [json.loads(line) for line in (Path(__file__).parent / "data" / "real_whole3_fold.jsonl").read_text().splitlines()]
 WEIGHT = plan.Carrying(0.2)
@@ -165,8 +165,8 @@ def test_the_session_stops_its_trail_at_the_cycle_anchor_and_folds_back_through_
 
     from conftest import TASK
 
-    from soak.server.hub import Hub
-    from soak.server.session import Session
+    from qurie.server.hub import Hub
+    from qurie.server.session import Session
 
     session = Session(replace(settings, agent="none"), Hub())
     try:

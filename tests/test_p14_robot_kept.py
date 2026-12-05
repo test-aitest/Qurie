@@ -1,6 +1,6 @@
-from soak.robots import store
-from soak.server.hub import Hub
-from soak.server.session import Session
+from qurie.robots import store
+from qurie.server.hub import Hub
+from qurie.server.session import Session
 
 
 def test_a_saved_robot_shows_as_soon_as_the_workspace_opens(settings):

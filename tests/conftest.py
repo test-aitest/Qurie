@@ -1,11 +1,11 @@
 import pytest
 
-from soak.settings import Settings
+from qurie.settings import Settings
 
 
 @pytest.fixture
 def settings(tmp_path):
-    return Settings(home=tmp_path / ".soak", arm="sim", host="127.0.0.1", port=0, agree_motion=False)
+    return Settings(home=tmp_path / ".qurie", arm="sim", host="127.0.0.1", port=0, agree_motion=False)
 
 
 TASK = "Lift a 200 g weight 6 times a minute for an hour. It must not overheat."
@@ -26,13 +26,13 @@ def running(settings, monkeypatch):
 
     import uvicorn
 
-    from soak import client
-    from soak.robots import store
-    from soak.server.app import create_app
+    from qurie import client
+    from qurie.robots import store
+    from qurie.server.app import create_app
 
-    monkeypatch.setenv("SOAK_HOME", str(settings.home))
-    monkeypatch.setenv("SOAK_ARM", "sim")
-    monkeypatch.setenv("SOAK_AGENT", "none")
+    monkeypatch.setenv("QURIE_HOME", str(settings.home))
+    monkeypatch.setenv("QURIE_ARM", "sim")
+    monkeypatch.setenv("QURIE_AGENT", "none")
     store.add(settings, "so101")
     port = free_port()
     token = "test-token-for-the-cli"

@@ -4,13 +4,13 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from soak.arm import sts
-from soak.arm.arm import Arm, PlausibleTemps
-from soak.arm.bus import BusError, StsBus
-from soak.arm.calibration import Calibration
-from soak.arm.families import FEETECH_STS
-from soak.arm.guard import HOT_S, Trip, Watchdog
-from soak.arm.types import Health
+from qurie.arm import sts
+from qurie.arm.arm import Arm, PlausibleTemps
+from qurie.arm.bus import BusError, StsBus
+from qurie.arm.calibration import Calibration
+from qurie.arm.families import FEETECH_STS
+from qurie.arm.guard import HOT_S, Trip, Watchdog
+from qurie.arm.types import Health
 
 ROWS = [json.loads(line) for line in (Path(__file__).parent / "data" / "real_swing_temps.jsonl").read_text().splitlines()]
 SHOULDER = 1

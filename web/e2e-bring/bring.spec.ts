@@ -3,11 +3,11 @@ import { join } from 'node:path'
 import { expect, type Page, test } from '@playwright/test'
 
 const TASK = 'Lift a 200 g weight 6 times a minute for an hour. It must not overheat.'
-const SHOTS = process.env.SOAK_SHOTS
+const SHOTS = process.env.QURIE_SHOTS
 const errors: string[] = []
 
 function token(): string {
-  return JSON.parse(readFileSync(join(process.env.SOAK_E2E_HOME as string, 'server.json'), 'utf8')).token
+  return JSON.parse(readFileSync(join(process.env.QURIE_E2E_HOME as string, 'server.json'), 'utf8')).token
 }
 
 async function shot(page: Page, name: string) {
@@ -46,9 +46,9 @@ test('bringing in a new arm shows which joints match, then moves on by itself', 
 })
 
 test('skipping the pose says it was not checked', async ({ page }) => {
-  const home = process.env.SOAK_E2E_SKIP_HOME as string
+  const home = process.env.QURIE_E2E_SKIP_HOME as string
   const key = JSON.parse(readFileSync(join(home, 'server.json'), 'utf8')).token
-  await page.goto(`${process.env.SOAK_E2E_SKIP_URL}/#t=${key}`)
+  await page.goto(`${process.env.QURIE_E2E_SKIP_URL}/#t=${key}`)
   const box = page.getByRole('textbox', { name: 'What should your robot do?' })
   await box.fill(TASK)
   await box.press('Enter')

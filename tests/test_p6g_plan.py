@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from soak.sim import task
+from qurie.sim import task
 
 
 @pytest.fixture(scope="module")

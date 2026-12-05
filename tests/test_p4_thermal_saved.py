@@ -3,11 +3,11 @@ from dataclasses import replace
 
 import pytest
 
-from soak.arm.sim_arm import SimArm
-from soak.heat import fit, plan, run
-from soak.server.hub import Hub
-from soak.server.session import Session
-from soak.sim import so101
+from qurie.arm.sim_arm import SimArm
+from qurie.heat import fit, plan, run
+from qurie.server.hub import Hub
+from qurie.server.session import Session
+from qurie.sim import so101
 
 
 @pytest.fixture(scope="module")

@@ -8,12 +8,12 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from soak import live
-from soak.arm.sim_arm import SimArm
-from soak.learn import gate
-from soak.learn.ppo import PPOConfig, Trainer
-from soak.sim import so101, task
-from soak.sim.worlds import ACTION_SIZE, OBS_SIZE
+from qurie import live
+from qurie.arm.sim_arm import SimArm
+from qurie.learn import gate
+from qurie.learn.ppo import PPOConfig, Trainer
+from qurie.sim import so101, task
+from qurie.sim.worlds import ACTION_SIZE, OBS_SIZE
 
 SHORT = task.Spec(cube_kg=0.2, cycle_s=10.0, minutes=1.0, stop_at_c=60.0)
 RUN_TICKS = round(SHORT.minutes * 60.0 / live.STEP_S)
@@ -22,11 +22,11 @@ import sys
 from pathlib import Path
 from types import SimpleNamespace
 
-from soak import live
-from soak.arm.sim_arm import SimArm
-from soak.learn.ppo import PPOConfig, Trainer
-from soak.sim import so101, task
-from soak.sim.worlds import ACTION_SIZE, OBS_SIZE
+from qurie import live
+from qurie.arm.sim_arm import SimArm
+from qurie.learn.ppo import PPOConfig, Trainer
+from qurie.sim import so101, task
+from qurie.sim.worlds import ACTION_SIZE, OBS_SIZE
 
 spec = task.Spec(cube_kg=0.2, cycle_s=10.0, minutes=30.0, stop_at_c=60.0)
 policy = Trainer(OBS_SIZE, ACTION_SIZE, PPOConfig(), seed=0).policy
@@ -133,9 +133,9 @@ def test_a_killed_app_leaves_everything_up_to_that_moment(tmp_path):
 
 
 def test_the_session_saves_the_record_next_to_the_run_and_keeps_run_json(policy, settings, monkeypatch):
-    from soak.robots import store
-    from soak.server.hub import Hub
-    from soak.server.session import Session
+    from qurie.robots import store
+    from qurie.server.hub import Hub
+    from qurie.server.session import Session
 
     quiet = replace(settings, agent="none", arm="sim")
     store.add(quiet, "so101")

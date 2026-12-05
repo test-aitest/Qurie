@@ -6,13 +6,13 @@ from types import SimpleNamespace
 import pytest
 import torch
 
-from soak.brain import memory, notes, recall
-from soak.brain.pages import Brain
-from soak.learn import realistic, tune
-from soak.learn.coach import LearnState
-from soak.learn.ppo import Policy, PPOConfig
-from soak.sim import so101, task
-from soak.sim.worlds import ACTION_SIZE, OBS_SIZE
+from qurie.brain import memory, notes, recall
+from qurie.brain.pages import Brain
+from qurie.learn import realistic, tune
+from qurie.learn.coach import LearnState
+from qurie.learn.ppo import Policy, PPOConfig
+from qurie.sim import so101, task
+from qurie.sim.worlds import ACTION_SIZE, OBS_SIZE
 
 DAY = "2026-12-04"
 ROBOT = "robots/desk-arm"

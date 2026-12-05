@@ -5,14 +5,14 @@ import numpy as np
 import pytest
 from p19_fakes import FakeServos, fake_arm
 
-from soak.arm import body
-from soak.arm.calibration import RAD_PER_TICK, Calibration
-from soak.arm.families import FEETECH_STS
-from soak.arm.limits import SoftLimits, cable_window, joint_specs
-from soak.arm.motion import ArmModel, Reading, Thresholds
-from soak.arm.probe import QUIET, RECIPE, probe, recipe, sign_from_gravity
-from soak.arm.sim_arm import SimArm
-from soak.sim import so101
+from qurie.arm import body
+from qurie.arm.calibration import RAD_PER_TICK, Calibration
+from qurie.arm.families import FEETECH_STS
+from qurie.arm.limits import SoftLimits, cable_window, joint_specs
+from qurie.arm.motion import ArmModel, Reading, Thresholds
+from qurie.arm.probe import QUIET, RECIPE, probe, recipe, sign_from_gravity
+from qurie.arm.sim_arm import SimArm
+from qurie.sim import so101
 
 START_DEG = [0, -90, 90, 43, 0, 0]
 PAN_STOPS = (2048 - 900, 2048 + 1000)

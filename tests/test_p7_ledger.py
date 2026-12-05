@@ -1,7 +1,7 @@
 import json
 import subprocess
 
-from soak import ledger
+from qurie import ledger
 
 
 def log(home):
@@ -41,13 +41,13 @@ def test_without_git_nothing_is_claimed(tmp_path, monkeypatch):
 def test_the_session_commits_the_sealed_prediction_and_the_run(settings, monkeypatch):
     from dataclasses import replace
 
-    from soak.learn import gate
-    from soak.learn.ppo import PPOConfig, Trainer
-    from soak.robots import store
-    from soak.server.hub import Hub
-    from soak.server.session import Session
-    from soak.sim import task
-    from soak.sim.worlds import ACTION_SIZE, OBS_SIZE
+    from qurie.learn import gate
+    from qurie.learn.ppo import PPOConfig, Trainer
+    from qurie.robots import store
+    from qurie.server.hub import Hub
+    from qurie.server.session import Session
+    from qurie.sim import task
+    from qurie.sim.worlds import ACTION_SIZE, OBS_SIZE
 
     quiet = replace(settings, agent="none", arm="sim")
     store.add(quiet, "so101")

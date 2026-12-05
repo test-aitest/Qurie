@@ -3,9 +3,9 @@ import pytest
 
 pytest.importorskip("mujoco_warp")
 
-from soak.sim import task
-from soak.sim.gpu import GpuWorlds
-from soak.sim.worlds import Ranges, Worlds, sample_worlds
+from qurie.sim import task
+from qurie.sim.gpu import GpuWorlds
+from qurie.sim.worlds import Ranges, Worlds, sample_worlds
 
 
 def test_gpu_worlds_match_cpu_worlds_over_two_cycles():

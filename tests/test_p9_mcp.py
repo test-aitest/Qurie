@@ -5,15 +5,15 @@ import anyio
 from mcp import ClientSession
 from mcp.client.stdio import StdioServerParameters, stdio_client
 
-from soak import client
+from qurie import client
 from conftest import TASK
 
 EXPECTED_TOOLS = {"qurie_status", "qurie_task", "qurie_heat_test", "qurie_learn", "qurie_stop", "qurie_resume"}
 
 
 def params(settings) -> StdioServerParameters:
-    env = {**os.environ, "SOAK_HOME": str(settings.home), "SOAK_ARM": "sim", "SOAK_AGENT": "none"}
-    return StdioServerParameters(command=sys.executable, args=["-m", "soak", "mcp"], env=env)
+    env = {**os.environ, "QURIE_HOME": str(settings.home), "QURIE_ARM": "sim", "QURIE_AGENT": "none"}
+    return StdioServerParameters(command=sys.executable, args=["-m", "qurie", "mcp"], env=env)
 
 
 async def call(settings, name: str, arguments: dict | None = None):

@@ -5,7 +5,7 @@ import { expect, test } from '@playwright/test'
 const OUT = process.env.QURIE_RECORD_DIR as string
 
 function token(): string {
-  return JSON.parse(readFileSync(join(process.env.SOAK_E2E_HOME as string, 'server.json'), 'utf8')).token
+  return JSON.parse(readFileSync(join(process.env.QURIE_E2E_HOME as string, 'server.json'), 'utf8')).token
 }
 
 for (const width of [1440, 390]) {

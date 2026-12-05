@@ -4,9 +4,9 @@ import pytest
 from conftest import TASK
 from test_p9_agent import UNUSUAL, fake_cli
 
-from soak.robots import store
-from soak.server.hub import Hub
-from soak.server.session import Session
+from qurie.robots import store
+from qurie.server.hub import Hub
+from qurie.server.session import Session
 
 
 def open_session(settings, agent_choice: str) -> Session:

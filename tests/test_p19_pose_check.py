@@ -4,14 +4,14 @@ import numpy as np
 import pytest
 from p19_fakes import REAL_RANGES, REAL_REST_DEG, FakeServos, fake_arm, real_calibration, rest_ticks
 
-from soak.arm import body
-from soak.arm.calibration import RAD_PER_TICK
-from soak.arm.families import FEETECH_STS
-from soak.arm.home_pose import go_to_pose
-from soak.arm.limits import SoftLimits, joint_specs
-from soak.arm.motion import ArmModel
-from soak.arm.pose_check import POSE_RULES, check_pose
-from soak.sim import so101
+from qurie.arm import body
+from qurie.arm.calibration import RAD_PER_TICK
+from qurie.arm.families import FEETECH_STS
+from qurie.arm.home_pose import go_to_pose
+from qurie.arm.limits import SoftLimits, joint_specs
+from qurie.arm.motion import ArmModel
+from qurie.arm.pose_check import POSE_RULES, check_pose
+from qurie.sim import so101
 
 IDS = (1, 2, 3, 4, 5, 6)
 REACHING_DEG = [0, 0, 30, 0, 0, 20]

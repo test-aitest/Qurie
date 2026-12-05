@@ -3,11 +3,11 @@ import threading
 import numpy as np
 import pytest
 
-from soak.arm import body, guard, quirks, setup
-from soak.arm.calibration import Calibration
-from soak.arm.sim_arm import SO101_REAL, SimArm
-from soak.robots import catalog
-from soak.sim import so101
+from qurie.arm import body, guard, quirks, setup
+from qurie.arm.calibration import Calibration
+from qurie.arm.sim_arm import SO101_REAL, SimArm
+from qurie.robots import catalog
+from qurie.sim import so101
 
 
 @pytest.fixture(scope="module")

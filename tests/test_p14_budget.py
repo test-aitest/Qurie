@@ -8,19 +8,19 @@ from types import SimpleNamespace
 import pytest
 from fastapi.testclient import TestClient
 
-from soak import jobs, limits
-from soak.learn import cloud, gate
-from soak.learn.coach import LearnPlan
-from soak.learn.ppo import Policy, PPOConfig, Trainer
-from soak.limits import METER_S, PAUSED, Limits, Meter, Quota, Usage, dollars, open_limits
-from soak.robots import store
-from soak.server.app import create_app
-from soak.server.hub import Hub
-from soak.server.rooms import Rooms
-from soak.server.session import Session
-from soak.settings import Settings
-from soak.sim import so101, task
-from soak.sim.worlds import ACTION_SIZE, OBS_SIZE
+from qurie import jobs, limits
+from qurie.learn import cloud, gate
+from qurie.learn.coach import LearnPlan
+from qurie.learn.ppo import Policy, PPOConfig, Trainer
+from qurie.limits import METER_S, PAUSED, Limits, Meter, Quota, Usage, dollars, open_limits
+from qurie.robots import store
+from qurie.server.app import create_app
+from qurie.server.hub import Hub
+from qurie.server.rooms import Rooms
+from qurie.server.session import Session
+from qurie.settings import Settings
+from qurie.sim import so101, task
+from qurie.sim.worlds import ACTION_SIZE, OBS_SIZE
 
 SHORT = task.Spec(cube_kg=0.2, cycle_s=10.0, minutes=5.0, stop_at_c=60.0)
 PASSED = gate.GateResult(held=998, of=1000, stopped=1, missed=1, peak_c=55.0, hottest_room_c=30.0, hottest_peak_c=56.0, passed=True, seconds=540.0)
@@ -46,21 +46,21 @@ def _progress(iteration: int, of: int = 100) -> dict:
 
 
 def test_the_budget_and_the_monthly_cap_come_from_the_environment(tmp_path, monkeypatch):
-    monkeypatch.setenv("SOAK_HOME", str(tmp_path))
-    monkeypatch.delenv("SOAK_BUDGET_USD", raising=False)
-    monkeypatch.delenv("SOAK_MONTH_USD", raising=False)
+    monkeypatch.setenv("QURIE_HOME", str(tmp_path))
+    monkeypatch.delenv("QURIE_BUDGET_USD", raising=False)
+    monkeypatch.delenv("QURIE_MONTH_USD", raising=False)
     chosen = Settings.from_env()
     assert (chosen.budget_usd, chosen.month_usd) == (5.0, 25.0)
     assert open_limits(chosen.budget_usd, chosen.month_usd) == Limits(budget_usd=5.0, month_usd=25.0)
-    monkeypatch.setenv("SOAK_BUDGET_USD", "2.5")
-    monkeypatch.setenv("SOAK_MONTH_USD", "100")
+    monkeypatch.setenv("QURIE_BUDGET_USD", "2.5")
+    monkeypatch.setenv("QURIE_MONTH_USD", "100")
     chosen = Settings.from_env()
     assert (chosen.budget_usd, chosen.month_usd) == (2.5, 100.0)
-    monkeypatch.setenv("SOAK_BUDGET_USD", "0")
-    monkeypatch.setenv("SOAK_MONTH_USD", "0")
+    monkeypatch.setenv("QURIE_BUDGET_USD", "0")
+    monkeypatch.setenv("QURIE_MONTH_USD", "0")
     chosen = Settings.from_env()
     assert open_limits(chosen.budget_usd, chosen.month_usd) == Limits(budget_usd=0.0, month_usd=None)
-    monkeypatch.setenv("SOAK_BUDGET_USD", "-1")
+    monkeypatch.setenv("QURIE_BUDGET_USD", "-1")
     with pytest.raises(ValueError, match="QURIE_BUDGET_USD"):
         Settings.from_env()
 

@@ -3,7 +3,7 @@ import json
 
 from fastapi import WebSocketDisconnect
 
-from soak.server.hub import QUEUE_LIMIT, Hub
+from qurie.server.hub import QUEUE_LIMIT, Hub
 
 
 class SlowSocket:

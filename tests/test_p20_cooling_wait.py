@@ -4,8 +4,8 @@ from dataclasses import replace
 import pytest
 from conftest import TASK
 
-from soak.server.hub import Hub
-from soak.server.session import Session
+from qurie.server.hub import Hub
+from qurie.server.session import Session
 
 HOT_RISE_C = 35.0
 

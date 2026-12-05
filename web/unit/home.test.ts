@@ -33,7 +33,7 @@ function past(patch: Partial<PastJob>): PastJob {
   return { job: 'old00001', request: 'Lift a 200 g weight.', cube_g: 200, minutes: 60, at: 0, heat: true, sim: null, run: null, ...patch }
 }
 
-describe('the Home on the Soak server', () => {
+describe('the Home on the Qurie server', () => {
   test('the box says the arm is in the sim, never that no USB arm was found', () => {
     expect(armChip('cloud', false, false)).toBe('SO-101 in the sim')
     expect(armChip('cloud', true, true)).toBe('SO-101 in the sim')
@@ -146,7 +146,7 @@ describe('the Home on the Soak server', () => {
     expect(duration(-3)).toBe('0 min')
   })
 
-  test('the side says what the open task is doing, from what Soak already knows', () => {
+  test('the side says what the open task is doing, from what Qurie already knows', () => {
     expect(cloudTaskStatus(snap('learn', { progress: 0.41, iteration: 41, of: 100, per_iteration_s: 7.6 }))).toEqual({ text: 'Learning now · 41% · 12 min left', tone: 'live' })
     expect(cloudTaskStatus(snap('learn', { progress: 0.02 }))).toEqual({ text: 'Learning now · 2%', tone: 'live' })
     expect(cloudTaskStatus(snap('learn', { progress: 1, finished: true }, { of: 1000, done: 250, share: 0.4 }))).toEqual({ text: 'Checking in 1,000 worlds · 40%', tone: 'live' })

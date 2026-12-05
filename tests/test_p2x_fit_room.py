@@ -3,8 +3,8 @@ import json
 import numpy as np
 import pytest
 
-from soak.heat import fit
-from soak.heat.run import HeatLog
+from qurie.heat import fit
+from qurie.heat.run import HeatLog
 
 ROOM_C, RTH, CTH = 31.0, 11.0, 66.0
 

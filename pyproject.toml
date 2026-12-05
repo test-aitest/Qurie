@@ -1,5 +1,5 @@
 [project]
-name = "soak"
+name = "qurie"
 version = "0.1.0"
 description = "Measure, simulate and prove how long a robot arm can work before its motors overheat."
 readme = "README.md"
@@ -26,12 +26,14 @@ dependencies = [
 ]
 
 [project.scripts]
-qurie = "soak:main"
-soak = "soak:main"
+qurie = "qurie:main"
 
 [build-system]
 requires = ["uv_build>=0.13.12,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = "backend"
 
 [dependency-groups]
 dev = [
@@ -49,10 +51,10 @@ line-length = 200
 target-version = "py312"
 
 [tool.ruff.lint.per-file-ignores]
-"src/soak/doctor.py" = ["BLE001"]
+"backend/qurie/doctor.py" = ["BLE001"]
 
 [tool.ruff.lint.flake8-bugbear]
-extend-immutable-calls = ["soak.learn.ppo.PPOConfig"]
+extend-immutable-calls = ["qurie.learn.ppo.PPOConfig"]
 
 [[tool.uv.index]]
 name = "pytorch-cpu"

@@ -2,7 +2,7 @@ from dataclasses import replace
 
 from test_p3_pose import QuietHub
 
-from soak.server.session import Session
+from qurie.server.session import Session
 
 
 def brought_in(settings):

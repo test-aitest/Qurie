@@ -5,10 +5,10 @@ import numpy as np
 import pytest
 from p19_fakes import REAL_RANGES, REAL_REST_DEG, real_calibration
 
-from soak.arm import body
-from soak.arm.calibration import Calibration
-from soak.arm.limits import MAX_RELATIVE_TARGET_RAD, Refused, SoftLimits, cable_window, joint_specs
-from soak.sim import so101
+from qurie.arm import body
+from qurie.arm.calibration import Calibration
+from qurie.arm.limits import MAX_RELATIVE_TARGET_RAD, Refused, SoftLimits, cable_window, joint_specs
+from qurie.sim import so101
 
 UNSET = [(0, 0)] * 6
 

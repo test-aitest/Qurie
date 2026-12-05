@@ -1,6 +1,6 @@
 from test_p17_brain import cert, memory, spec
 
-from soak.brain import recall
+from qurie.brain import recall
 
 __all__ = ["memory"]
 

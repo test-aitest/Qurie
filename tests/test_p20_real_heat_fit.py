@@ -5,8 +5,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from soak.heat import fit, lab_import
-from soak.sim import so101
+from qurie.heat import fit, lab_import
+from qurie.sim import so101
 
 DATA = Path(__file__).parent / "data" / "real_swing60_200g.jsonl.gz"
 SHOULDER, ELBOW = so101.JOINTS.index("shoulder_lift"), so101.JOINTS.index("elbow_flex")

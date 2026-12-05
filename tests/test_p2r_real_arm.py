@@ -1,11 +1,11 @@
 import numpy as np
 import pytest
 
-from soak.arm import sts
-from soak.arm.arm import Arm
-from soak.arm.bus import StsBus
-from soak.arm.calibration import Calibration
-from soak.sim import so101
+from qurie.arm import sts
+from qurie.arm.arm import Arm
+from qurie.arm.bus import StsBus
+from qurie.arm.calibration import Calibration
+from qurie.sim import so101
 
 RANGES = [(812, 3250), (964, 3187), (1806, 3992), (858, 3192), (0, 4095), (1329, 2831)]
 
@@ -64,7 +64,7 @@ def test_holding_again_sends_only_the_goal_so_the_motor_keeps_moving_to_it():
 
 
 def test_the_sim_servo_drops_its_goal_when_power_is_turned_on_again_like_the_real_one():
-    from soak.arm.sim_arm import SimArm
+    from qurie.arm.sim_arm import SimArm
 
     arm = SimArm(seed=1)
     arm.hold_pose(arm.read_radians())

@@ -1,8 +1,8 @@
 import numpy as np
 from p19_fakes import REAL_RANGES, FakeServos
 
-from soak.arm.bus import StsBus
-from soak.robots.identify import Seen, identify, scan
+from qurie.arm.bus import StsBus
+from qurie.robots.identify import Seen, identify, scan
 
 REAL = dict(enumerate(REAL_RANGES, start=1))
 

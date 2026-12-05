@@ -1,10 +1,10 @@
 import numpy as np
 import pytest
 
-from soak.arm.sim_arm import SimArm
-from soak.crew import reader
-from soak.heat import fit, plan, run
-from soak.sim import so101
+from qurie.arm.sim_arm import SimArm
+from qurie.crew import reader
+from qurie.heat import fit, plan, run
+from qurie.sim import so101
 
 
 def test_reader_turns_the_sentence_into_a_spec():

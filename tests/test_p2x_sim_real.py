@@ -5,13 +5,13 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from soak.arm import body, sim_arm
-from soak.arm.arm import STEADY_READINGS
-from soak.arm.sim_arm import SO101_REAL, SimArm, load_profile, profile_from_env
-from soak.arm.sim_servos import CURRENT_A_PER_TICK
-from soak.heat import plan
-from soak.settings import Settings
-from soak.sim import so101, task
+from qurie.arm import body, sim_arm
+from qurie.arm.arm import STEADY_READINGS
+from qurie.arm.sim_arm import SO101_REAL, SimArm, load_profile, profile_from_env
+from qurie.arm.sim_servos import CURRENT_A_PER_TICK
+from qurie.heat import plan
+from qurie.settings import Settings
+from qurie.sim import so101, task
 
 MOVES = [json.loads(line) for line in (Path(__file__).parent / "data" / "real_arm_moves.jsonl").read_text().splitlines()]
 MOVING = [1, 2, 3, 5]
@@ -127,7 +127,7 @@ def test_the_realistic_arm_reports_twelve_volts_and_one_degree_steps():
 
 
 def test_the_default_sim_arm_stays_as_it_was(monkeypatch):
-    monkeypatch.delenv("SOAK_ARM", raising=False)
+    monkeypatch.delenv("QURIE_ARM", raising=False)
     arm = SimArm(seed=0)
     assert arm.profile is None
     arm.hold_pose(np.array(so101.FOLDED))
@@ -138,10 +138,10 @@ def test_the_default_sim_arm_stays_as_it_was(monkeypatch):
 
 
 def test_sim_real_reads_the_arm_record_over_the_so101_values(monkeypatch, tmp_path):
-    monkeypatch.setenv("SOAK_HOME", str(tmp_path))
-    monkeypatch.delenv("SOAK_ARM", raising=False)
+    monkeypatch.setenv("QURIE_HOME", str(tmp_path))
+    monkeypatch.delenv("QURIE_ARM", raising=False)
     assert profile_from_env() is None
-    monkeypatch.setenv("SOAK_ARM", "sim-real")
+    monkeypatch.setenv("QURIE_ARM", "sim-real")
     assert Settings.from_env().arm == "sim-real"
     assert profile_from_env() == SO101_REAL
     record = body.path_for(Settings.from_env())

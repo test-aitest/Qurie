@@ -6,7 +6,7 @@ const TASK = 'Lift a 200 g weight 6 times a minute for an hour. It must not over
 const SETUP_TITLE = 'Set up your arm. Only the first time.'
 const HEAT_TITLE = 'First, heat calibration on the sim arm'
 const SETUP_STAGES = ['pick', 'found', 'pose', 'mirror']
-const SHOTS = process.env.SOAK_SHOTS
+const SHOTS = process.env.QURIE_SHOTS
 const errors: string[] = []
 
 type State = { stage: string; path: string[]; pose_deg: number | null }
@@ -56,7 +56,7 @@ async function shownTemperatures(page: Page): Promise<Shown[]> {
 test.describe.configure({ mode: 'serial' })
 
 test('the first task sets the arm up once, shows no temperature until heat calibration, and the next task goes straight to the plan', async ({ page, baseURL }) => {
-  const home = process.env.SOAK_E2E_HOME as string
+  const home = process.env.QURIE_E2E_HOME as string
   await open(page, baseURL as string, home)
   await send(page, TASK)
   const setup = page.locator('.g-setup')
@@ -111,8 +111,8 @@ test('the first task sets the arm up once, shows no temperature until heat calib
 })
 
 test('not now ends the setup and the task goes on to heat calibration', async ({ page }) => {
-  const home = process.env.SOAK_E2E_SKIP_HOME as string
-  await open(page, process.env.SOAK_E2E_SKIP_URL as string, home)
+  const home = process.env.QURIE_E2E_SKIP_HOME as string
+  await open(page, process.env.QURIE_E2E_SKIP_URL as string, home)
   await send(page, TASK)
   await page.getByRole('button', { name: 'Use SO-101' }).click()
   await page.getByRole('button', { name: 'Not now' }).click()

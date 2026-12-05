@@ -3,7 +3,7 @@ import json
 import numpy as np
 import pytest
 
-from soak.robots import catalog, model_view, store
+from qurie.robots import catalog, model_view, store
 
 SO101_JOINTS = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper"]
 

@@ -1,7 +1,7 @@
 import numpy as np
 
-from soak.heat import fit
-from soak.heat.run import HeatLog
+from qurie.heat import fit
+from qurie.heat.run import HeatLog
 
 
 def short_warm_log(warm_s=300, cool_s=1200, rth=11.0, cth=66.0, room=25.0, amps=1.2):

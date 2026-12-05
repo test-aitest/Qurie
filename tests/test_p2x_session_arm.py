@@ -4,11 +4,11 @@ from typing import ClassVar
 import numpy as np
 import pytest
 
-from soak.arm import body, preflight
-from soak.robots import store
-from soak.server import session as session_module
-from soak.server.hub import Hub
-from soak.server.session import Session, awake
+from qurie.arm import body, preflight
+from qurie.robots import store
+from qurie.server import session as session_module
+from qurie.server.hub import Hub
+from qurie.server.session import Session, awake
 
 
 @pytest.fixture

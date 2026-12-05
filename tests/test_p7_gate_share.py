@@ -1,9 +1,9 @@
 import pytest
 
-from soak.learn import gate
-from soak.learn.ppo import PPOConfig, Trainer
-from soak.sim import so101, task
-from soak.sim.worlds import ACTION_SIZE, OBS_SIZE
+from qurie.learn import gate
+from qurie.learn.ppo import PPOConfig, Trainer
+from qurie.sim import so101, task
+from qurie.sim.worlds import ACTION_SIZE, OBS_SIZE
 
 SHORT = task.Spec(cube_kg=0.2, cycle_s=10.0, minutes=1.0, stop_at_c=60.0)
 SMALL = gate.GatePlan(worlds=12, batch=6, seed=3)
@@ -27,9 +27,9 @@ def test_the_gate_says_how_far_it_is_between_batches(policy):
 def test_the_session_shows_the_share(policy, settings, monkeypatch):
     from dataclasses import replace
 
-    from soak.robots import store
-    from soak.server.hub import Hub
-    from soak.server.session import Session
+    from qurie.robots import store
+    from qurie.server.hub import Hub
+    from qurie.server.session import Session
 
     quiet = replace(settings, agent="none")
     store.add(quiet, "so101")

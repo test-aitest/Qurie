@@ -1,8 +1,8 @@
 import numpy as np
 
-from soak.arm import home
-from soak.arm.home import FoldBack, Trail
-from soak.arm.sim_arm import SimArm
+from qurie.arm import home
+from qurie.arm.home import FoldBack, Trail
+from qurie.arm.sim_arm import SimArm
 
 
 def test_the_trail_keeps_one_loop_free_path_from_where_the_arm_rested():

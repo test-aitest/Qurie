@@ -2,7 +2,7 @@ import math
 
 import pytest
 
-from soak.learn import realistic, stats
+from qurie.learn import realistic, stats
 
 
 def test_a_mean_interval_uses_student_t():

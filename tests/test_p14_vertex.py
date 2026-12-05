@@ -5,9 +5,9 @@ from types import SimpleNamespace
 import pytest
 from google.genai import errors, types
 
-from soak import doctor
-from soak.crew import agent, reader
-from soak.settings import Settings
+from qurie import doctor
+from qurie.crew import agent, reader
+from qurie.settings import Settings
 
 CUTS_AT_C = 70.0
 
@@ -33,18 +33,18 @@ def gemini(monkeypatch):
 
 
 def test_vertex_is_a_choice_and_auto_never_picks_it(monkeypatch, tmp_path):
-    monkeypatch.setenv("SOAK_HOME", str(tmp_path))
-    monkeypatch.setenv("SOAK_AGENT", "vertex")
+    monkeypatch.setenv("QURIE_HOME", str(tmp_path))
+    monkeypatch.setenv("QURIE_AGENT", "vertex")
     assert Settings.from_env().agent == "vertex"
     monkeypatch.setattr(agent.shutil, "which", lambda name: None)
     assert agent.find("auto") is None
 
 
 def test_vertex_uses_gemini_flash_unless_told_otherwise(monkeypatch):
-    monkeypatch.delenv("SOAK_VERTEX_MODEL", raising=False)
+    monkeypatch.delenv("QURIE_VERTEX_MODEL", raising=False)
     found = agent.find("vertex")
     assert (found.name, found.path, found.via) == ("Gemini", "gemini-3.8-flash", "vertex")
-    monkeypatch.setenv("SOAK_VERTEX_MODEL", "gemini-3.5-flash-lite")
+    monkeypatch.setenv("QURIE_VERTEX_MODEL", "gemini-3.5-flash-lite")
     assert agent.find("vertex").path == "gemini-3.5-flash-lite"
 
 

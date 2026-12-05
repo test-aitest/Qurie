@@ -4,14 +4,14 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from soak.arm import guard, sts
-from soak.arm.arm import Arm
-from soak.arm.bus import StsBus
-from soak.arm.calibration import Calibration
-from soak.arm.types import Health
-from soak.heat.plan import HeatPlan
-from soak.heat.run import HeatTest
-from soak.sim import so101
+from qurie.arm import guard, sts
+from qurie.arm.arm import Arm
+from qurie.arm.bus import StsBus
+from qurie.arm.calibration import Calibration
+from qurie.arm.types import Health
+from qurie.heat.plan import HeatPlan
+from qurie.heat.run import HeatTest
+from qurie.sim import so101
 
 READINGS = [json.loads(line) for line in (Path(__file__).parent / "data" / "real_arm_health.jsonl").read_text().splitlines()]
 GRIPPER = 5

@@ -7,14 +7,14 @@ from dataclasses import replace
 
 import numpy as np
 
-from soak.arm import preflight, sentinel
-from soak.arm.home import REST_RAD, Trail
-from soak.arm.sim_arm import SimArm
-from soak.arm.types import MotorSettings
-from soak.robots import store
-from soak.server.hub import Hub
-from soak.server.session import Session
-from soak.sim import so101, task
+from qurie.arm import preflight, sentinel
+from qurie.arm.home import REST_RAD, Trail
+from qurie.arm.sim_arm import SimArm
+from qurie.arm.types import MotorSettings
+from qurie.robots import store
+from qurie.server.hub import Hub
+from qurie.server.session import Session
+from qurie.sim import so101, task
 
 RAISED = np.array(task.UPRIGHT)
 

@@ -5,17 +5,17 @@ import { defineConfig } from '@playwright/test'
 
 const port = 8797
 const budget = 8793
-process.env.SOAK_E2E_HOME ??= join(tmpdir(), `soak-e2e-open-${process.pid}`)
-process.env.SOAK_E2E_BUDGET_HOME ??= join(tmpdir(), `soak-e2e-open-budget-${process.pid}`)
-mkdirSync(process.env.SOAK_E2E_HOME, { recursive: true })
-writeFileSync(join(process.env.SOAK_E2E_HOME, 'usage.json'), JSON.stringify({ people: { earlier: { seconds: 120, usd: 0.07 } }, months: {}, tasks: [] }))
+process.env.QURIE_E2E_HOME ??= join(tmpdir(), `qurie-e2e-open-${process.pid}`)
+process.env.QURIE_E2E_BUDGET_HOME ??= join(tmpdir(), `qurie-e2e-open-budget-${process.pid}`)
+mkdirSync(process.env.QURIE_E2E_HOME, { recursive: true })
+writeFileSync(join(process.env.QURIE_E2E_HOME, 'usage.json'), JSON.stringify({ people: { earlier: { seconds: 120, usd: 0.07 } }, months: {}, tasks: [] }))
 
 const server = (at: number, env: Record<string, string>) => ({
-  command: `uv run --quiet --directory .. soak serve --no-open --port ${at}`,
+  command: `uv run --quiet --directory .. qurie serve --no-open --port ${at}`,
   url: `http://127.0.0.1:${at}/api/health`,
   reuseExistingServer: false,
   timeout: 60_000,
-  env: { SOAK_ARM: 'sim', SOAK_AGENT: 'none', SOAK_LOGIN: 'open', PYTHONUNBUFFERED: '1', ...env },
+  env: { QURIE_ARM: 'sim', QURIE_AGENT: 'none', QURIE_LOGIN: 'open', PYTHONUNBUFFERED: '1', ...env },
 })
 
 export default defineConfig({
@@ -29,5 +29,5 @@ export default defineConfig({
     { name: 'home', testMatch: 'home-cloud.spec.ts' },
     { name: 'budget', testMatch: 'open.spec.ts', use: { baseURL: `http://127.0.0.1:${budget}` } },
   ],
-  webServer: [server(port, { SOAK_HOME: process.env.SOAK_E2E_HOME }), server(budget, { SOAK_HOME: process.env.SOAK_E2E_BUDGET_HOME, SOAK_COMPUTE: 'gpu', SOAK_BUDGET_USD: '1' })],
+  webServer: [server(port, { QURIE_HOME: process.env.QURIE_E2E_HOME }), server(budget, { QURIE_HOME: process.env.QURIE_E2E_BUDGET_HOME, QURIE_COMPUTE: 'gpu', QURIE_BUDGET_USD: '1' })],
 })

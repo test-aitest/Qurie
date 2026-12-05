@@ -3,10 +3,10 @@ import json
 
 import torch
 
-from soak.learn import cloud
-from soak.learn.coach import LearnPlan
-from soak.learn.ppo import PPOConfig
-from soak.sim import so101, task
+from qurie.learn import cloud
+from qurie.learn.coach import LearnPlan
+from qurie.learn.ppo import PPOConfig
+from qurie.sim import so101, task
 
 SPEC = task.Spec(minutes=0.5)
 PLAN = LearnPlan(iterations=4, worlds=8, test_worlds=2, tests=2, seed=0)

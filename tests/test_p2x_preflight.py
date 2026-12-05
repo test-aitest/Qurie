@@ -3,10 +3,10 @@ import json
 import numpy as np
 import pytest
 
-from soak.arm import preflight
-from soak.arm.families import FEETECH_STS
-from soak.arm.sim_arm import SimArm
-from soak.sim import so101, task
+from qurie.arm import preflight
+from qurie.arm.families import FEETECH_STS
+from qurie.arm.sim_arm import SimArm
+from qurie.sim import so101, task
 
 
 @pytest.fixture

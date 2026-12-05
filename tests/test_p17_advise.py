@@ -4,9 +4,9 @@ from types import SimpleNamespace
 import pytest
 from google.genai import errors
 
-from soak.brain import advise
-from soak.brain.recall import Evidence
-from soak.crew import agent
+from qurie.brain import advise
+from qurie.brain.recall import Evidence
+from qurie.crew import agent
 
 WAS = {"weight_g": 300, "per_minute": 6.0, "minutes": 60.0}
 EVIDENCE = [
@@ -44,7 +44,7 @@ class FakeModels:
 def gemini(monkeypatch):
     models = FakeModels([answer()])
     monkeypatch.setattr(agent, "_vertex_client", lambda: SimpleNamespace(models=models))
-    monkeypatch.delenv("SOAK_ADVISE_MODELS", raising=False)
+    monkeypatch.delenv("QURIE_ADVISE_MODELS", raising=False)
     return models
 
 

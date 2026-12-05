@@ -3,14 +3,14 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
-from soak import cli, client
-from soak.arm.sim_arm import SimArm
-from soak.heat import fit, plan
-from soak.heat.run import HeatTest
-from soak.robots import store
-from soak.server.hub import Hub
-from soak.server.session import Session
-from soak.sim import task
+from qurie import cli, client
+from qurie.arm.sim_arm import SimArm
+from qurie.heat import fit, plan
+from qurie.heat.run import HeatTest
+from qurie.robots import store
+from qurie.server.hub import Hub
+from qurie.server.session import Session
+from qurie.sim import task
 
 CUTS_C = 70.0
 SWING = task.Swing(60.0, 30.0, -30.0, 3.0)

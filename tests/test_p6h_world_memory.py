@@ -4,8 +4,8 @@ import sys
 import numpy as np
 import pytest
 
-from soak.sim import task
-from soak.sim.worlds import Ranges, Worlds, sample_worlds
+from qurie.sim import task
+from qurie.sim.worlds import Ranges, Worlds, sample_worlds
 
 SPEC = task.Spec(minutes=1.0)
 

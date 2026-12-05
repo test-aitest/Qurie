@@ -2,7 +2,7 @@ import time
 
 import numpy as np
 
-from soak.server.session import MATCH_POSE, Session
+from qurie.server.session import MATCH_POSE, Session
 
 
 class QuietHub:

@@ -4,13 +4,13 @@ import { expect, type Page, test } from '@playwright/test'
 
 const TASK = 'Lift a 200 g weight 6 times a minute for an hour. It must not overheat.'
 const HOME = /What should your\s*robot do\?/
-const SHOTS = process.env.SOAK_NAV_SHOTS ?? 'shots-nav'
+const SHOTS = process.env.QURIE_NAV_SHOTS ?? 'shots-nav'
 const errors: string[] = []
 
 type State = { job: string; stage: string; test: { clock_s: number } | null }
 
 function token(): string {
-  return JSON.parse(readFileSync(join(process.env.SOAK_E2E_HOME as string, 'server.json'), 'utf8')).token
+  return JSON.parse(readFileSync(join(process.env.QURIE_E2E_HOME as string, 'server.json'), 'utf8')).token
 }
 
 async function open(page: Page) {
@@ -63,7 +63,7 @@ async function tagged(page: Page): Promise<{ thread: boolean; canvases: number; 
 }
 
 function seed(name: string, daysAgo: number, files: Record<string, object>) {
-  const folder = join(process.env.SOAK_E2E_HOME as string, 'jobs', name)
+  const folder = join(process.env.QURIE_E2E_HOME as string, 'jobs', name)
   mkdirSync(folder, { recursive: true })
   const spec = { cube_kg: 0.25, lift_m: 0.1, cycle_s: 6, minutes: 120, stop_at_c: 60 }
   writeFileSync(join(folder, 'spec.json'), JSON.stringify({ request: 'Lift a 250 g weight 10 times a minute for 2 hours.', spec, cuts_at_c: 70 }))
@@ -73,7 +73,7 @@ function seed(name: string, daysAgo: number, files: Record<string, object>) {
   utimesSync(folder, at, at)
 }
 
-test.describe.serial('Moving around Soak', () => {
+test.describe.serial('Moving around Qurie', () => {
   test('going Home from a running heat test and back keeps the same chat, sim and job', async ({ page }) => {
     await open(page)
     const text = page.getByRole('textbox', { name: 'What should your robot do?' })

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 
-test('the Home on the Soak server shows the sim, its connections and what is left to learn, never the server itself', async ({ page }) => {
+test('the Home on the Qurie server shows the sim, its connections and what is left to learn, never the server itself', async ({ page }) => {
   const errors: string[] = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.goto('/')

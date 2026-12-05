@@ -2,21 +2,21 @@ from dataclasses import replace
 
 import pytest
 
-from soak import doctor
-from soak.learn.cloud import CloudCoach
-from soak.learn.coach import Coach
-from soak.server.hub import Hub
-from soak.server.session import Session
-from soak.settings import Settings
-from soak.sim import task
+from qurie import doctor
+from qurie.learn.cloud import CloudCoach
+from qurie.learn.coach import Coach
+from qurie.server.hub import Hub
+from qurie.server.session import Session
+from qurie.settings import Settings
+from qurie.sim import task
 
 
-def test_compute_comes_from_soak_compute(tmp_path, monkeypatch):
-    monkeypatch.delenv("SOAK_COMPUTE", raising=False)
+def test_compute_comes_from_qurie_compute(tmp_path, monkeypatch):
+    monkeypatch.delenv("QURIE_COMPUTE", raising=False)
     assert Settings.from_env(tmp_path).compute == "mac"
-    monkeypatch.setenv("SOAK_COMPUTE", "gpu")
+    monkeypatch.setenv("QURIE_COMPUTE", "gpu")
     assert Settings.from_env(tmp_path).compute == "gpu"
-    monkeypatch.setenv("SOAK_COMPUTE", "tpu")
+    monkeypatch.setenv("QURIE_COMPUTE", "tpu")
     with pytest.raises(ValueError, match="QURIE_COMPUTE"):
         Settings.from_env(tmp_path)
 

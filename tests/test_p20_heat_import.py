@@ -4,11 +4,11 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from soak import cli
-from soak.arm import body
-from soak.heat import fit, lab_import
-from soak.settings import Settings
-from soak.sim import so101
+from qurie import cli
+from qurie.arm import body
+from qurie.heat import fit, lab_import
+from qurie.settings import Settings
+from qurie.sim import so101
 
 ROOM_C, RTH, CTH = 24.0, 11.0, 66.0
 PORT = "/dev/cu.usbmodem1"
@@ -78,8 +78,8 @@ def lab_run(folder: Path, start_c: float, arm: str = "real", finished: bool = Tr
 
 @pytest.fixture
 def home(tmp_path, monkeypatch):
-    monkeypatch.setenv("SOAK_HOME", str(tmp_path / ".soak"))
-    monkeypatch.delenv("SOAK_ARM", raising=False)
+    monkeypatch.setenv("QURIE_HOME", str(tmp_path / ".qurie"))
+    monkeypatch.delenv("QURIE_ARM", raising=False)
     return Settings.from_env()
 
 

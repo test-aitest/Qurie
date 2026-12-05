@@ -6,13 +6,13 @@ import mujoco
 import numpy as np
 import pytest
 
-from soak.arm import body
-from soak.arm.sim_arm import SO101_REAL
-from soak.heat import fit
-from soak.learn import realistic
-from soak.learn.ppo import Policy, PPOConfig
-from soak.sim import so101, task
-from soak.sim.worlds import ACTION_SIZE, OBS_SIZE, Ranges, Worlds, sample_worlds, stiffness, world_arrays
+from qurie.arm import body
+from qurie.arm.sim_arm import SO101_REAL
+from qurie.heat import fit
+from qurie.learn import realistic
+from qurie.learn.ppo import Policy, PPOConfig
+from qurie.sim import so101, task
+from qurie.sim.worlds import ACTION_SIZE, OBS_SIZE, Ranges, Worlds, sample_worlds, stiffness, world_arrays
 
 ONE_WORLD = task.Spec(minutes=1.0)
 
@@ -119,7 +119,7 @@ def test_a_warmer_motor_ambient_keeps_the_motors_warmer_but_the_policy_sees_the_
 
 def test_gpu_worlds_match_cpu_worlds_with_the_real_arm_quirks():
     pytest.importorskip("mujoco_warp")
-    from soak.sim.gpu import GpuWorlds
+    from qurie.sim.gpu import GpuWorlds
 
     spec = task.Spec()
     worlds = sample_worlds(np.random.default_rng(7), 3, Ranges(ambient_c=(2.0, 9.0), warm_c=(5.0, 15.0)), spec)

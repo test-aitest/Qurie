@@ -4,14 +4,14 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from soak.arm import body
-from soak.arm.home_pose import go_to_pose
-from soak.arm.limits import SoftLimits, joint_specs
-from soak.arm.motion import ArmModel
-from soak.arm.probe import CARRY_END, PARTIAL, probe
-from soak.arm.sim_arm import SimArm
-from soak.heat import plan
-from soak.sim import so101, task
+from qurie.arm import body
+from qurie.arm.home_pose import go_to_pose
+from qurie.arm.limits import SoftLimits, joint_specs
+from qurie.arm.motion import ArmModel
+from qurie.arm.probe import CARRY_END, PARTIAL, probe
+from qurie.arm.sim_arm import SimArm
+from qurie.heat import plan
+from qurie.sim import so101, task
 
 WEIGHT = plan.Carrying(0.2)
 LOG = Path(__file__).parent / "data" / "live-201523.jsonl"

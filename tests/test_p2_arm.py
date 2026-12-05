@@ -3,9 +3,9 @@ import time
 import numpy as np
 import pytest
 
-from soak.arm import guard, sts
-from soak.arm.sim_arm import SimArm
-from soak.arm.types import Health
+from qurie.arm import guard, sts
+from qurie.arm.sim_arm import SimArm
+from qurie.arm.types import Health
 
 
 def test_read_packet_matches_the_sts_layout():

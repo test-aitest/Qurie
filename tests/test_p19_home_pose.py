@@ -4,13 +4,13 @@ import numpy as np
 import pytest
 from p19_fakes import REAL_RANGES, REAL_REST_DEG, FakeServos, fake_arm, real_calibration, rest_ticks
 
-from soak.arm import body
-from soak.arm.calibration import RAD_PER_TICK
-from soak.arm.home_pose import go_to_pose
-from soak.arm.limits import SoftLimits, joint_specs
-from soak.arm.motion import ArmModel
-from soak.arm.sim_arm import SimArm
-from soak.sim import so101, task
+from qurie.arm import body
+from qurie.arm.calibration import RAD_PER_TICK
+from qurie.arm.home_pose import go_to_pose
+from qurie.arm.limits import SoftLimits, joint_specs
+from qurie.arm.motion import ArmModel
+from qurie.arm.sim_arm import SimArm
+from qurie.sim import so101, task
 
 MATCH_POSE = [0.0, -0.243787, 0.282315, -0.038528, 0.0, 0.35]
 POSES = {"start": MATCH_POSE, "rest": so101.FOLDED, "upright": task.UPRIGHT}

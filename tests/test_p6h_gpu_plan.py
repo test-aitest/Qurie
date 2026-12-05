@@ -1,8 +1,8 @@
 import math
 
-from soak.learn import cloud
-from soak.learn.coach import LearnPlan
-from soak.learn.ppo import PPOConfig
+from qurie.learn import cloud
+from qurie.learn.coach import LearnPlan
+from qurie.learn.ppo import PPOConfig
 
 L40S_CYCLE_S_8192 = 1.93
 

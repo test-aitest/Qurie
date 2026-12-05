@@ -1,7 +1,7 @@
 import anyio
 
-from soak import cli, client, mcp_server
-from soak.settings import Settings
+from qurie import cli, client, mcp_server
+from qurie.settings import Settings
 
 SPEC = {"cube_g": 200, "lift_cm": 5, "per_minute": 6, "minutes": 60, "stop_at_c": 60.0, "cuts_at_c": 70.0}
 RESULT = {"held": 996, "of": 1000, "stopped": 0, "missed": 4, "peak_c": 57.8, "hottest_room_c": 31.9, "hottest_peak_c": 57.8, "passed": True, "seconds": 640.0}

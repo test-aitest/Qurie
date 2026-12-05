@@ -1,7 +1,7 @@
 import { followSignIn } from './signin'
 import type { ArmFrame, FieldFrame, Snapshot, Upload } from './types'
 
-const KEY = 'soak.token'
+const KEY = 'qurie.token'
 
 function readToken(): string {
   const hash = new URLSearchParams(window.location.hash.slice(1))

@@ -1,10 +1,10 @@
 import numpy as np
 import pytest
 
-from soak.arm import sts
-from soak.arm.arm import SLOW_RAD_S, Arm, TooFar, small_and_slow
-from soak.arm.bus import StsBus
-from soak.arm.calibration import RAD_PER_TICK, Calibration
+from qurie.arm import sts
+from qurie.arm.arm import SLOW_RAD_S, Arm, TooFar, small_and_slow
+from qurie.arm.bus import StsBus
+from qurie.arm.calibration import RAD_PER_TICK, Calibration
 
 
 class FakeMotors:

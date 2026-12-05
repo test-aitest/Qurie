@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from soak.crew import agent, reader
+from qurie.crew import agent, reader
 
 CUTS_AT_C = 70.0
 UNUSUAL = "Keep raising a quarter-kilo can, ten goes each minute, through a two hour shift."

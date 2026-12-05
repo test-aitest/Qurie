@@ -1,4 +1,4 @@
-from soak.learn import cloud
+from qurie.learn import cloud
 
 
 def test_the_cloud_box_asks_pypi_for_the_public_version_of_each_package(monkeypatch):

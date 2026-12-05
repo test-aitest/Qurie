@@ -5,15 +5,15 @@ from types import SimpleNamespace
 
 import torch
 
-from soak import cli
-from soak.brain import advise
-from soak.crew import agent
-from soak.learn import realistic
-from soak.learn.coach import LearnState
-from soak.learn.gate import GateResult
-from soak.learn.ppo import Policy
-from soak.server import session
-from soak.sim.worlds import ACTION_SIZE, OBS_SIZE
+from qurie import cli
+from qurie.brain import advise
+from qurie.crew import agent
+from qurie.learn import realistic
+from qurie.learn.coach import LearnState
+from qurie.learn.gate import GateResult
+from qurie.learn.ppo import Policy
+from qurie.server import session
+from qurie.sim.worlds import ACTION_SIZE, OBS_SIZE
 
 PAUSE = "3 tests in a row did not get better, 13 of 64 held the hour"
 

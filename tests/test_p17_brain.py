@@ -2,9 +2,9 @@ import json
 
 import pytest
 
-from soak.brain import notes, pages, recall
-from soak.heat.fit import Certificate, MotorFit
-from soak.sim.task import LIFT_M, Spec
+from qurie.brain import notes, pages, recall
+from qurie.heat.fit import Certificate, MotorFit
+from qurie.sim.task import LIFT_M, Spec
 
 DAY = "2026-12-04"
 LATER = "2026-12-06"

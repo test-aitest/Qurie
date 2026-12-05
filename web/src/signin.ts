@@ -1,4 +1,4 @@
-export const SIGN_IN_HEADER = 'Soak-Sign-In'
+export const SIGN_IN_HEADER = 'Qurie-Sign-In'
 
 export function signInTarget(response: Response): string | null {
   if (response.status !== 401) return null

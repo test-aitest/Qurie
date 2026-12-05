@@ -1,6 +1,6 @@
 from test_p17_session import FakeCoach, flow, run
 
-from soak.server import session as module
+from qurie.server import session as module
 
 __all__ = ["flow"]
 

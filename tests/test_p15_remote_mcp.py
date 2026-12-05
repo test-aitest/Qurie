@@ -12,9 +12,9 @@ from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 from test_p9_mcp import text_of
 
-from soak.mcp_server import STATUS_WAIT_S
-from soak.robots import store
-from soak.server.app import create_app
+from qurie.mcp_server import STATUS_WAIT_S
+from qurie.robots import store
+from qurie.server.app import create_app
 
 TOKEN = "launch-token-for-remote-mcp"
 

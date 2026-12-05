@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from soak.arm.families import FEETECH_STS
-from soak.arm.guard import FOLD, RUN, Follow, Trip, Watchdog
+from qurie.arm.families import FEETECH_STS
+from qurie.arm.guard import FOLD, RUN, Follow, Trip, Watchdog
 
 STEP_S = 0.02
 HELD = np.radians([0.0, -14.0, -69.0, 0.0, 0.0, 16.0])
@@ -76,7 +76,7 @@ class Arm:
     [("off", "off_sim", "Joint 3 is 12° away from the sim"), ("push", "contact", "Joint 3 hit something and pushed at 60% load"), ("stall", "contact", "Joint 3 stalled 12° behind")],
 )
 def test_each_lapse_holds_the_arm_and_says_why(kind, reason, words):
-    from soak.arm.guard import Lapse
+    from qurie.arm.guard import Lapse
 
     trips: list[Trip] = []
     arm = Arm()

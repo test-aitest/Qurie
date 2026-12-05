@@ -12,17 +12,17 @@ from conftest import TASK
 from fastapi.testclient import TestClient
 from test_p9_agent import fake_cli
 
-from soak import cli, client, mcp_server
-from soak.crew import agent, motion, video
-from soak.learn import cloud
-from soak.robots import store
-from soak.server import session as module
-from soak.server.app import create_app
-from soak.server.hub import Hub
-from soak.server.session import Session
-from soak.settings import Settings
-from soak.sim import task
-from soak.sim.worlds import Worlds
+from qurie import cli, client, mcp_server
+from qurie.crew import agent, motion, video
+from qurie.learn import cloud
+from qurie.robots import store
+from qurie.server import session as module
+from qurie.server.app import create_app
+from qurie.server.hub import Hub
+from qurie.server.session import Session
+from qurie.settings import Settings
+from qurie.sim import task
+from qurie.sim.worlds import Worlds
 
 needs_ffmpeg = pytest.mark.skipif(shutil.which("ffmpeg") is None or shutil.which("ffprobe") is None, reason="ffmpeg is not installed")
 SWING = task.Swing(60.0, 30.0, -30.0, 3.0)
@@ -165,8 +165,8 @@ def test_a_hot_shoulder_misses_the_swing_back_up():
 
 def test_gpu_worlds_match_cpu_worlds_for_a_swing():
     pytest.importorskip("mujoco_warp")
-    from soak.sim.gpu import GpuWorlds
-    from soak.sim.worlds import Ranges, sample_worlds
+    from qurie.sim.gpu import GpuWorlds
+    from qurie.sim.worlds import Ranges, sample_worlds
 
     spec = task.fixed(task.Spec(cube_kg=0.2, minutes=1.0), SWING)
     worlds = sample_worlds(np.random.default_rng(3), 3, Ranges(), spec)
@@ -516,13 +516,13 @@ def test_the_cli_and_mcp_expose_the_motion_actions(tmp_path):
 
 
 def test_the_motion_step_is_on_by_default_and_the_environment_can_turn_it_off(tmp_path, monkeypatch):
-    for name in ("QURIE_AGREE_MOTION", "SOAK_AGREE_MOTION"):
+    for name in ("QURIE_AGREE_MOTION", "QURIE_AGREE_MOTION"):
         monkeypatch.delenv(name, raising=False)
     assert Settings(home=tmp_path).agree_motion and Settings.from_env(tmp_path).agree_motion
     monkeypatch.setenv("QURIE_AGREE_MOTION", "0")
     assert not Settings.from_env(tmp_path).agree_motion
     monkeypatch.delenv("QURIE_AGREE_MOTION")
-    monkeypatch.setenv("SOAK_AGREE_MOTION", "0")
+    monkeypatch.setenv("QURIE_AGREE_MOTION", "0")
     assert not Settings.from_env(tmp_path).agree_motion
 
 

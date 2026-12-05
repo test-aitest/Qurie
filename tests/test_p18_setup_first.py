@@ -4,10 +4,10 @@ from dataclasses import replace
 import pytest
 from conftest import TASK
 
-from soak.arm.calibration import Calibration
-from soak.robots import store
-from soak.server.hub import Hub
-from soak.server.session import Session
+from qurie.arm.calibration import Calibration
+from qurie.robots import store
+from qurie.server.hub import Hub
+from qurie.server.session import Session
 
 SETUP_STAGES = {"pick", "found", "pose", "mirror"}
 

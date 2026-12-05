@@ -3,13 +3,13 @@ import itertools
 import numpy as np
 import pytest
 
-from soak import live
-from soak.arm import body, preflight, quirks
-from soak.arm.home import STEP_S, FoldBack, Trail
-from soak.arm.sim_arm import SimArm
-from soak.heat import fit, plan
-from soak.sim import reach, so101, task
-from soak.sim.worlds import Worlds
+from qurie import live
+from qurie.arm import body, preflight, quirks
+from qurie.arm.home import STEP_S, FoldBack, Trail
+from qurie.arm.sim_arm import SimArm
+from qurie.heat import fit, plan
+from qurie.sim import reach, so101, task
+from qurie.sim.worlds import Worlds
 
 LOSS = 0.0116
 REAL_REGISTERS = {34: 20, 35: 200, 36: 80}

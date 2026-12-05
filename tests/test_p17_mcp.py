@@ -2,9 +2,9 @@ import anyio
 from test_p9_mcp import call, text_of
 from test_p17_brain import cert, spec
 
-from soak import cli, client
-from soak.brain import memory, notes, pages
-from soak.mcp_server import MCP_NEXT
+from qurie import cli, client
+from qurie.brain import memory, notes, pages
+from qurie.mcp_server import MCP_NEXT
 
 DAY = "2026-12-04"
 PAUSE = "3 tests in a row did not get better, 12 of 64 held the hour"
@@ -115,7 +115,7 @@ def remembered(tmp_path) -> pages.Brain:
     return brain
 
 
-def test_memory_tells_what_soak_knows_about_this_arm_in_words(tmp_path):
+def test_memory_tells_what_qurie_knows_about_this_arm_in_words(tmp_path):
     lines = memory.lines(remembered(tmp_path), notes.ROBOTS["sim"])
     text = "\n".join(lines)
     assert lines[0] == "What Qurie remembers about the sim arm"
@@ -146,8 +146,8 @@ def test_memory_reads_a_thousand_pages_quickly(tmp_path):
     assert len(lines) < 40
 
 
-def test_soak_brain_prints_how_to_open_the_memory_in_gbrain(settings, capsys, monkeypatch):
-    monkeypatch.setenv("SOAK_HOME", str(settings.home))
+def test_qurie_brain_prints_how_to_open_the_memory_in_gbrain(settings, capsys, monkeypatch):
+    monkeypatch.setenv("QURIE_HOME", str(settings.home))
     assert cli.main(["brain"]) == 0
     out = capsys.readouterr().out
     assert str(settings.home / "brain") in out

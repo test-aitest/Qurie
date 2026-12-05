@@ -5,20 +5,20 @@ import pytest
 from conftest import TASK
 from test_p19_tune import DAY, MEASURED, SPEC, Fakes
 
-from soak import live
-from soak.arm import body
-from soak.arm.motion import ArmModel
-from soak.brain.pages import Brain
-from soak.crew import reader
-from soak.heat import plan
-from soak.learn import tune
-from soak.learn.coach import Coach, LearnPlan
-from soak.learn.ppo import Policy, PPOConfig
-from soak.robots import store
-from soak.server.hub import Hub
-from soak.server.session import Session
-from soak.sim import so101, task
-from soak.sim.worlds import ACTION_SIZE, OBS_SIZE, Ranges, Worlds, sample_worlds
+from qurie import live
+from qurie.arm import body
+from qurie.arm.motion import ArmModel
+from qurie.brain.pages import Brain
+from qurie.crew import reader
+from qurie.heat import plan
+from qurie.learn import tune
+from qurie.learn.coach import Coach, LearnPlan
+from qurie.learn.ppo import Policy, PPOConfig
+from qurie.robots import store
+from qurie.server.hub import Hub
+from qurie.server.session import Session
+from qurie.sim import so101, task
+from qurie.sim.worlds import ACTION_SIZE, OBS_SIZE, Ranges, Worlds, sample_worlds
 
 SENTENCE = "Move the 200 g weight forward and back for an hour, as many times as you can, without overheating"
 CARRY = task.Spec(cube_kg=0.2, cycle_s=task.FASTEST_CYCLE_S, minutes=1.0, carry=True)
@@ -102,7 +102,7 @@ def test_carry_legs_match_the_per_world_plan():
 
 def test_carry_gpu_worlds_match_cpu_worlds():
     pytest.importorskip("mujoco_warp")
-    from soak.sim.gpu import GpuWorlds
+    from qurie.sim.gpu import GpuWorlds
 
     spec = replace(CARRY, cycle_s=5.0)
     worlds = sample_worlds(np.random.default_rng(11), 3, Ranges(), spec)
@@ -175,7 +175,7 @@ def test_a_carry_task_never_starts_from_a_pick_task_prior(tmp_path):
 
 
 def test_the_cloud_box_receives_the_carry_task_and_old_jobs_stay_as_they_were():
-    from soak.learn import cloud
+    from qurie.learn import cloud
 
     assert task.Spec(**cloud.wire_spec(CARRY)) == CARRY
     assert "carry" not in cloud.wire_spec(task.Spec())

@@ -4,8 +4,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from soak.arm.guard import OFF_SIM_DEG, RUN, Follow, servo_window
-from soak.arm.sim_arm import PROFILES, load_profile
+from qurie.arm.guard import OFF_SIM_DEG, RUN, Follow, servo_window
+from qurie.arm.sim_arm import PROFILES, load_profile
 
 LOG = Path(__file__).parent / "data" / "live-201523.jsonl"
 STEP_S = 0.02

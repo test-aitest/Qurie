@@ -4,8 +4,8 @@ import pytest
 
 mjw = pytest.importorskip("mujoco_warp")
 
-from soak.sim import gpu, so101, task
-from soak.sim.worlds import Ranges, sample_worlds
+from qurie.sim import gpu, so101, task
+from qurie.sim.worlds import Ranges, sample_worlds
 
 PRESS = np.array([1.0, -1.0, 1.0, 1.0, 1.0, 1.0])
 FAST = task.Spec(cycle_s=2.0, minutes=0.5)

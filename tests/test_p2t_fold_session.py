@@ -5,13 +5,13 @@ import numpy as np
 import pytest
 from conftest import TASK
 
-from soak.arm import home
-from soak.arm.sim_arm import SimArm
-from soak.robots import store
-from soak.server import session as session_module
-from soak.server.hub import Hub
-from soak.server.session import Session
-from soak.sim import so101
+from qurie.arm import home
+from qurie.arm.sim_arm import SimArm
+from qurie.robots import store
+from qurie.server import session as session_module
+from qurie.server.hub import Hub
+from qurie.server.session import Session
+from qurie.sim import so101
 
 
 class ShoulderThatStops(SimArm):

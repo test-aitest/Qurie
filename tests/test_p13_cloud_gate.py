@@ -6,12 +6,12 @@ from dataclasses import asdict, replace
 import pytest
 import torch
 
-from soak.learn import cloud, gate
-from soak.learn.ppo import Policy, PPOConfig
-from soak.server.hub import Hub
-from soak.server.session import Session
-from soak.sim import so101, task
-from soak.sim.worlds import ACTION_SIZE, OBS_SIZE
+from qurie.learn import cloud, gate
+from qurie.learn.ppo import Policy, PPOConfig
+from qurie.server.hub import Hub
+from qurie.server.session import Session
+from qurie.sim import so101, task
+from qurie.sim.worlds import ACTION_SIZE, OBS_SIZE
 
 SPEC = task.Spec(minutes=0.5)
 PLAN = gate.GatePlan(worlds=6, batch=3)
@@ -55,7 +55,7 @@ def test_the_box_program_gives_the_same_answer_as_this_machine():
     here = gate.run(policy, SPEC, so101.DEFAULT_SERVOS, PLAN)
     job = cloud.gate_job(policy, SPEC, so101.DEFAULT_SERVOS, PLAN)
     job["plan"]["threads"] = 2
-    done = subprocess.run([sys.executable, "-m", "soak.learn.box"], input=json.dumps(job), capture_output=True, text=True, check=True, timeout=300)
+    done = subprocess.run([sys.executable, "-m", "qurie.learn.box"], input=json.dumps(job), capture_output=True, text=True, check=True, timeout=300)
     lines = [json.loads(line) for line in done.stdout.splitlines() if line.strip()]
     kinds = [line["kind"] for line in lines]
     assert kinds.count("gate.progress") == 2

@@ -6,13 +6,13 @@ from dataclasses import asdict, replace
 import numpy as np
 import pytest
 
-from soak.learn import cloud
-from soak.learn import coach as learning
-from soak.learn.coach import Coach, LearnPlan, pack_arrays
-from soak.learn.ppo import PPOConfig
-from soak.server.hub import Hub
-from soak.server.session import Session
-from soak.sim import task
+from qurie.learn import cloud
+from qurie.learn import coach as learning
+from qurie.learn.coach import Coach, LearnPlan, pack_arrays
+from qurie.learn.ppo import PPOConfig
+from qurie.server.hub import Hub
+from qurie.server.session import Session
+from qurie.sim import task
 
 SPEC = task.Spec(minutes=0.5)
 PLAN = LearnPlan(iterations=4, worlds=8, episode_cycles=2, test_worlds=3, tests=2, seed=0)
@@ -128,7 +128,7 @@ def test_the_box_runs_the_small_tests_only_when_the_server_is_shared(settings, l
 def test_the_box_tests_give_the_same_numbers_as_the_server_for_the_same_weights(tmp_path):
     coach = cloud.CloudCoach(SPEC, tmp_path, PLAN, config=PPOConfig(minibatch=16), box_tests=True)
     job = coach.job()
-    done = subprocess.run([sys.executable, "-m", "soak.learn.box"], input=json.dumps(job), capture_output=True, text=True, check=True, timeout=600)
+    done = subprocess.run([sys.executable, "-m", "qurie.learn.box"], input=json.dumps(job), capture_output=True, text=True, check=True, timeout=600)
     lines = [json.loads(line) for line in done.stdout.splitlines() if line.strip()]
     kinds = [line["kind"] for line in lines]
     assert kinds.index("learn.test") < kinds.index("learn.progress")

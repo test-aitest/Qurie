@@ -4,10 +4,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from soak.arm import preflight
-from soak.arm.sim_arm import SimArm
-from soak.heat import plan
-from soak.sim import so101, task
+from qurie.arm import preflight
+from qurie.arm.sim_arm import SimArm
+from qurie.heat import plan
+from qurie.sim import so101, task
 
 LOG = Path(__file__).parent / "data" / "live-201523.jsonl"
 WEIGHT_KG = 0.2

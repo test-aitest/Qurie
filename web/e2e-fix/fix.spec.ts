@@ -3,11 +3,11 @@ import { join } from 'node:path'
 import { expect, type Page, test } from '@playwright/test'
 
 const TASK = 'Lift a 300 g weight 6 times a minute for an hour.'
-const SHOTS = process.env.SOAK_SHOTS ?? ''
+const SHOTS = process.env.QURIE_SHOTS ?? ''
 const errors: string[] = []
 
 function token(): string {
-  return JSON.parse(readFileSync(join(process.env.SOAK_E2E_HOME as string, 'server.json'), 'utf8')).token
+  return JSON.parse(readFileSync(join(process.env.QURIE_E2E_HOME as string, 'server.json'), 'utf8')).token
 }
 
 async function open(page: Page) {

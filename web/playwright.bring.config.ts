@@ -4,16 +4,16 @@ import { defineConfig } from '@playwright/test'
 
 const port = 8796
 const second = 8795
-process.env.SOAK_E2E_HOME ??= join(tmpdir(), `soak-bring-${process.pid}`)
-process.env.SOAK_E2E_SKIP_HOME ??= join(tmpdir(), `soak-bring-skip-${process.pid}`)
-process.env.SOAK_E2E_SKIP_URL = `http://127.0.0.1:${second}`
+process.env.QURIE_E2E_HOME ??= join(tmpdir(), `qurie-bring-${process.pid}`)
+process.env.QURIE_E2E_SKIP_HOME ??= join(tmpdir(), `qurie-bring-skip-${process.pid}`)
+process.env.QURIE_E2E_SKIP_URL = `http://127.0.0.1:${second}`
 
 const server = (at: number, home: string) => ({
-  command: `uv run --quiet --directory .. soak serve --no-open --port ${at}`,
+  command: `uv run --quiet --directory .. qurie serve --no-open --port ${at}`,
   url: `http://127.0.0.1:${at}/api/health`,
   reuseExistingServer: false,
   timeout: 60_000,
-  env: { SOAK_HOME: home, SOAK_ARM: 'sim', SOAK_AGENT: 'none', PYTHONUNBUFFERED: '1' },
+  env: { QURIE_HOME: home, QURIE_ARM: 'sim', QURIE_AGENT: 'none', PYTHONUNBUFFERED: '1' },
 })
 
 export default defineConfig({
@@ -23,5 +23,5 @@ export default defineConfig({
   timeout: 60_000,
   reporter: [['list']],
   use: { baseURL: `http://127.0.0.1:${port}`, viewport: { width: 1440, height: 900 }, channel: 'chrome' },
-  webServer: [server(port, process.env.SOAK_E2E_HOME), server(second, process.env.SOAK_E2E_SKIP_HOME)],
+  webServer: [server(port, process.env.QURIE_E2E_HOME), server(second, process.env.QURIE_E2E_SKIP_HOME)],
 })

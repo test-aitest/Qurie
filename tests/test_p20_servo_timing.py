@@ -1,11 +1,11 @@
 import numpy as np
 import pytest
 
-from soak.arm import body, guard, quirks
-from soak.arm.limits import SoftLimits, joint_specs
-from soak.arm.pose_check import check_pose, fit_step
-from soak.arm.sim_arm import SO101_REAL, SimArm
-from soak.sim import so101
+from qurie.arm import body, guard, quirks
+from qurie.arm.limits import SoftLimits, joint_specs
+from qurie.arm.pose_check import check_pose, fit_step
+from qurie.arm.sim_arm import SO101_REAL, SimArm
+from qurie.sim import so101
 
 REACHING = np.radians([0, 0, 30, 0, 0, 20])
 

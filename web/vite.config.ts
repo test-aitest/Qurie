@@ -4,7 +4,7 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [react()],
   build: {
-    outDir: '../src/soak/webui',
+    outDir: '../backend/qurie/webui',
     emptyOutDir: true,
   },
   server: {

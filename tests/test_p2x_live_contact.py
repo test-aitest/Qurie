@@ -1,12 +1,12 @@
 import numpy as np
 import pytest
 
-from soak import live
-from soak.arm.sim_arm import SimArm
-from soak.learn import gate
-from soak.learn.ppo import PPOConfig, Trainer
-from soak.sim import so101, task
-from soak.sim.worlds import ACTION_SIZE, OBS_SIZE
+from qurie import live
+from qurie.arm.sim_arm import SimArm
+from qurie.learn import gate
+from qurie.learn.ppo import PPOConfig, Trainer
+from qurie.sim import so101, task
+from qurie.sim.worlds import ACTION_SIZE, OBS_SIZE
 
 SHORT = task.Spec(cube_kg=0.2, cycle_s=10.0, minutes=1.0, stop_at_c=60.0)
 

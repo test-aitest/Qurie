@@ -13,7 +13,7 @@ ENV PYTHONUNBUFFERED=1 \
 WORKDIR /app
 COPY pyproject.toml uv.lock README.md LICENSE NOTICE THIRD_PARTY_NOTICES.md ./
 RUN uv sync --frozen --no-dev --no-install-project
-COPY src ./src
+COPY backend ./backend
 RUN uv sync --frozen --no-dev \
     && .venv/bin/python -c "import mujoco_menagerie; mujoco_menagerie.get('robotstudio_so101').spec('scene')"
 

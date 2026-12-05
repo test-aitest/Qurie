@@ -49,7 +49,7 @@ function spanWords(spans: [number, number][]): string {
 
 function run(action: string, payload: object = {}) {
   return () => {
-    act(action, payload).catch((error: Error) => window.dispatchEvent(new CustomEvent('soak:error', { detail: error.message })))
+    act(action, payload).catch((error: Error) => window.dispatchEvent(new CustomEvent('qurie:error', { detail: error.message })))
   }
 }
 

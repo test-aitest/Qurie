@@ -10,7 +10,7 @@ async function home(page: Page) {
   return errors
 }
 
-test('anyone with the address uses Soak straight away, with no sign-in', async ({ page }) => {
+test('anyone with the address uses Qurie straight away, with no sign-in', async ({ page }) => {
   const errors = await home(page)
   await expect(page.getByText(/sign in|log in|password/i)).toHaveCount(0)
   expect(page.url()).not.toContain('#t=')

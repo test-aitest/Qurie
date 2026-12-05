@@ -6,13 +6,13 @@ import numpy as np
 import pytest
 from conftest import TASK
 
-from soak.arm import body, guard, setup
-from soak.arm.home import REST_RAD
-from soak.arm.sim_arm import SO101_REAL, SimArm
-from soak.robots import store
-from soak.server.hub import Hub
-from soak.server.session import Session
-from soak.sim import so101, task
+from qurie.arm import body, guard, setup
+from qurie.arm.home import REST_RAD
+from qurie.arm.sim_arm import SO101_REAL, SimArm
+from qurie.robots import store
+from qurie.server.hub import Hub
+from qurie.server.session import Session
+from qurie.sim import so101, task
 
 
 @pytest.fixture

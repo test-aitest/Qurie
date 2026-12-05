@@ -4,33 +4,33 @@ from types import SimpleNamespace
 import pytest
 from fastapi.testclient import TestClient
 
-from soak.learn import cloud
-from soak.limits import Limits, Quota, Usage, dollars, open_limits
-from soak.server.app import create_app
-from soak.server.hub import Hub
-from soak.server.session import Session
-from soak.settings import Settings
+from qurie.learn import cloud
+from qurie.limits import Limits, Quota, Usage, dollars, open_limits
+from qurie.server.app import create_app
+from qurie.server.hub import Hub
+from qurie.server.session import Session
+from qurie.settings import Settings
 
 
 def test_login_is_chosen_once_from_the_environment(tmp_path, monkeypatch):
-    monkeypatch.setenv("SOAK_HOME", str(tmp_path))
-    monkeypatch.delenv("SOAK_LOGIN", raising=False)
+    monkeypatch.setenv("QURIE_HOME", str(tmp_path))
+    monkeypatch.delenv("QURIE_LOGIN", raising=False)
     assert Settings.from_env().login == "local"
-    monkeypatch.setenv("SOAK_LOGIN", "open")
-    monkeypatch.setenv("SOAK_MONTH_USD", "120")
+    monkeypatch.setenv("QURIE_LOGIN", "open")
+    monkeypatch.setenv("QURIE_MONTH_USD", "120")
     chosen = Settings.from_env()
     assert chosen.login == "open"
     assert chosen.month_usd == 120
-    monkeypatch.setenv("SOAK_LOGIN", "everyone")
+    monkeypatch.setenv("QURIE_LOGIN", "everyone")
     with pytest.raises(ValueError, match="QURIE_LOGIN"):
         Settings.from_env()
 
 
 def test_the_host_to_listen_on_comes_from_the_environment(tmp_path, monkeypatch):
-    monkeypatch.setenv("SOAK_HOME", str(tmp_path))
-    monkeypatch.delenv("SOAK_HOST", raising=False)
+    monkeypatch.setenv("QURIE_HOME", str(tmp_path))
+    monkeypatch.delenv("QURIE_HOST", raising=False)
     assert Settings.from_env().host == "127.0.0.1"
-    monkeypatch.setenv("SOAK_HOST", "0.0.0.0")
+    monkeypatch.setenv("QURIE_HOST", "0.0.0.0")
     assert Settings.from_env().host == "0.0.0.0"
 
 
@@ -41,7 +41,7 @@ def _open_app(settings: Settings):
 def test_open_needs_no_key_and_no_sign_in(settings):
     client = TestClient(_open_app(settings))
     assert client.get("/").status_code == 200
-    assert client.cookies.get("soak_browser")
+    assert client.cookies.get("qurie_browser")
     assert client.get("/api/state").status_code == 200
     with client.websocket_connect("/api/stream") as socket:
         assert socket.receive_text()
@@ -63,7 +63,7 @@ def test_each_browser_gets_its_own_work(settings):
 def test_a_made_up_browser_id_cannot_reach_outside_the_people_folder(settings):
     app = _open_app(settings)
     client = TestClient(app)
-    client.cookies.set("soak_browser", "../../etc")
+    client.cookies.set("qurie_browser", "../../etc")
     assert client.get("/api/state").status_code == 200
     for room in app.state.rooms.rooms.values():
         assert room.session.settings.home.parent == settings.home / "people"
@@ -89,14 +89,14 @@ def test_local_mode_has_one_unlimited_room_in_the_home_folder(settings):
 
 
 def test_zero_in_the_environment_means_no_free_credit(tmp_path, monkeypatch):
-    monkeypatch.setenv("SOAK_HOME", str(tmp_path))
-    monkeypatch.setenv("SOAK_BUDGET_USD", "0")
-    monkeypatch.setenv("SOAK_MONTH_USD", "0")
+    monkeypatch.setenv("QURIE_HOME", str(tmp_path))
+    monkeypatch.setenv("QURIE_BUDGET_USD", "0")
+    monkeypatch.setenv("QURIE_MONTH_USD", "0")
     chosen = Settings.from_env()
     assert open_limits(chosen.budget_usd, chosen.month_usd) == Limits(budget_usd=0.0, month_usd=None)
     assert Quota("a", open_limits(chosen.budget_usd, chosen.month_usd), Usage(None), cloud.RATES).check().kind == "budget"
-    monkeypatch.delenv("SOAK_BUDGET_USD")
-    monkeypatch.delenv("SOAK_MONTH_USD")
+    monkeypatch.delenv("QURIE_BUDGET_USD")
+    monkeypatch.delenv("QURIE_MONTH_USD")
     chosen = Settings.from_env()
     assert open_limits(chosen.budget_usd, chosen.month_usd) == Limits(budget_usd=5.0, month_usd=25.0)
 
@@ -157,8 +157,8 @@ def test_a_used_up_quota_keeps_learning_from_starting(settings, tmp_path):
 
 
 def test_agents_and_the_cli_read_the_same_limit_notice(settings, tmp_path):
-    from soak import client
-    from soak.cli import CLI_NEXT
+    from qurie import client
+    from qurie.cli import CLI_NEXT
 
     usage = Usage(tmp_path / "usage.json")
     quota = Quota("a", Limits(budget_usd=5.0), usage, cloud.RATES)

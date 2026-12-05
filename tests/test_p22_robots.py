@@ -2,9 +2,9 @@ from dataclasses import replace
 
 import pytest
 
-from soak.robots import catalog, store
-from soak.server.hub import Hub
-from soak.server.session import Session
+from qurie.robots import catalog, store
+from qurie.server.hub import Hub
+from qurie.server.session import Session
 
 
 @pytest.mark.parametrize(

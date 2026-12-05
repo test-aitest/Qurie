@@ -5,10 +5,10 @@ import numpy as np
 import pytest
 from p19_fakes import REAL_RANGES, real_calibration
 
-from soak.arm import body
-from soak.arm.lerobot_calibration import SOURCE, calibration_root, files, import_into, rows
-from soak.arm.limits import MAX_RELATIVE_TARGET_RAD, SoftLimits, joint_specs
-from soak.sim import so101
+from qurie.arm import body
+from qurie.arm.lerobot_calibration import SOURCE, calibration_root, files, import_into, rows
+from qurie.arm.limits import MAX_RELATIVE_TARGET_RAD, SoftLimits, joint_specs
+from qurie.sim import so101
 
 IDS = (1, 2, 3, 4, 5, 6)
 MOTORS = {m: 777 for m in IDS}

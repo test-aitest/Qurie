@@ -8,20 +8,20 @@ import pytest
 from conftest import TASK
 from p19_fakes import REAL_RANGES, FakeServos, fake_arm, real_calibration
 
-from soak.arm.arm import Arm
-from soak.arm.bus import StsBus
-from soak.arm.calibration import RAD_PER_TICK, Calibration
-from soak.arm.home import Trail
-from soak.arm.limits import model_limits
-from soak.arm.probe import CARRY_END, probe
-from soak.arm.sim_arm import SimArm
-from soak.heat import plan
-from soak.robots import store
-from soak.server import session as session_module
-from soak.server.hub import Hub
-from soak.server.session import Session
-from soak.settings import default_home, env
-from soak.sim import so101
+from qurie.arm.arm import Arm
+from qurie.arm.bus import StsBus
+from qurie.arm.calibration import RAD_PER_TICK, Calibration
+from qurie.arm.home import Trail
+from qurie.arm.limits import model_limits
+from qurie.arm.probe import CARRY_END, probe
+from qurie.arm.sim_arm import SimArm
+from qurie.heat import plan
+from qurie.robots import store
+from qurie.server import session as session_module
+from qurie.server.hub import Hub
+from qurie.server.session import Session
+from qurie.settings import default_home, env
+from qurie.sim import so101
 
 TONIGHTS_REST_DEG = [4.3, -96.3, 93.5, 40.3, 3.0, 7.9]
 ELBOW = so101.JOINTS.index("elbow_flex")
@@ -166,7 +166,7 @@ def test_a_failure_while_the_motors_are_on_holds_the_arm_and_offers_the_way_back
 
 
 def test_the_overload_line_does_not_call_a_shorter_push_longer():
-    from soak.arm.preflight import _overload_says
+    from qurie.arm.preflight import _overload_says
 
     class Found:
         joint, limit_pct, seconds, protection_s, peak_pct = 1, 80.0, 1.5, 2.0, 95.0
@@ -177,7 +177,7 @@ def test_the_overload_line_does_not_call_a_shorter_push_longer():
 
 
 def test_a_command_far_from_both_the_last_goal_and_the_arm_is_still_refused(model):
-    from soak.arm.limits import Refused
+    from qurie.arm.limits import Refused
 
     servos = resting_servos()
     arm = gated_arm(model, servos)
@@ -190,7 +190,7 @@ def test_a_command_far_from_both_the_last_goal_and_the_arm_is_still_refused(mode
 
 
 def test_the_weight_adds_its_own_sag_to_how_far_a_joint_may_trail():
-    from soak.arm.home_pose import load_allowance
+    from qurie.arm.home_pose import load_allowance
 
     stuck = np.radians([4.7, -79.1, 80.2, 32.5, 3.2, 9.6])
     assert load_allowance(object(), 0.0, so101.JOINTS) is None
@@ -210,7 +210,7 @@ def test_with_the_weight_on_the_probe_leaves_the_gripper_closed(model):
 
 
 def test_with_the_weight_on_the_arm_may_go_back_down_to_where_it_rested_but_no_lower(model):
-    from soak.arm.home_pose import plan_to
+    from qurie.arm.home_pose import plan_to
 
     limits = model_limits(model, so101.JOINTS)
     upright = np.array(so101.UPRIGHT if hasattr(so101, "UPRIGHT") else np.radians([0, -14.3, -69.3, 0, 0, 16.4]), float)
@@ -226,8 +226,8 @@ def test_with_the_weight_on_the_arm_may_go_back_down_to_where_it_rested_but_no_l
 
 
 def test_while_carrying_the_weight_a_trailing_elbow_is_not_called_a_contact():
-    from soak.arm.guard import RUN, Follow
-    from soak.arm.home_pose import allowance_for
+    from qurie.arm.guard import RUN, Follow
+    from qurie.arm.home_pose import allowance_for
 
     rising = np.radians([4.5, -60.0, 40.0, 30.0, 3.0, 9.0])
     sent = rising.copy()
@@ -249,9 +249,9 @@ def test_while_carrying_the_weight_a_trailing_elbow_is_not_called_a_contact():
 
 
 def test_a_joint_held_by_a_touch_does_not_stop_the_delay_being_measured_on_a_joint_that_answers(model, tmp_path):
-    from soak.arm import body as bodies
-    from soak.arm.limits import SoftLimits, joint_specs
-    from soak.arm.pose_check import check_pose
+    from qurie.arm import body as bodies
+    from qurie.arm.limits import SoftLimits, joint_specs
+    from qurie.arm.pose_check import check_pose
 
     reaching = [0.0, -40.0, 40.0, 10.0, 0.0, 20.0]
     calibration = real_calibration()
@@ -268,8 +268,8 @@ def test_a_joint_held_by_a_touch_does_not_stop_the_delay_being_measured_on_a_joi
 
 
 def test_a_weight_fixed_to_the_gripper_before_the_start_is_not_asked_for_again():
-    from soak.heat.plan import HeatPlan
-    from soak.heat.run import HeatTest
+    from qurie.heat.plan import HeatPlan
+    from qurie.heat.run import HeatTest
 
     arm = fake_arm(resting_servos(), real_calibration())
     shaped = HeatPlan(
@@ -291,8 +291,8 @@ def test_a_weight_fixed_to_the_gripper_before_the_start_is_not_asked_for_again()
 
 
 def test_on_the_arm_a_200_g_elbow_trailing_5_degrees_runs_on_and_one_far_off_stops():
-    from soak.arm.guard import RUN, Follow
-    from soak.arm.home_pose import load_allowance
+    from qurie.arm.guard import RUN, Follow
+    from qurie.arm.home_pose import load_allowance
 
     carrying = np.radians([0.0, -40.0, 30.0, 40.0, 0.0, 16.0])
     extra = load_allowance(object(), 0.2, so101.JOINTS)
@@ -336,7 +336,7 @@ class SettlingArm:
 
 
 def test_turning_the_motors_off_is_read_back_and_sent_again_if_it_did_not_take(tmp_path):
-    from soak.arm.home import release_at_rest
+    from qurie.arm.home import release_at_rest
 
     arm = SettlingArm(lost_writes=1, drop_ticks=0.0)
     release_at_rest(arm, tmp_path / "body.json", so101.JOINTS)
@@ -344,8 +344,8 @@ def test_turning_the_motors_off_is_read_back_and_sent_again_if_it_did_not_take(t
 
 
 def test_motors_that_never_turn_off_are_reported_and_kept_on(tmp_path):
-    from soak.arm.bus import BusError
-    from soak.arm.home import release_at_rest
+    from qurie.arm.bus import BusError
+    from qurie.arm.home import release_at_rest
 
     arm = SettlingArm(lost_writes=9, drop_ticks=0.0)
     with pytest.raises(BusError, match="did not turn off"):
@@ -366,9 +366,9 @@ def plan_on_disk(home, job: str, passed: bool = True) -> None:
 
     import torch
 
-    from soak.learn import gate
-    from soak.learn.ppo import Policy, PPOConfig
-    from soak.sim.worlds import ACTION_SIZE, OBS_SIZE
+    from qurie.learn import gate
+    from qurie.learn.ppo import Policy, PPOConfig
+    from qurie.sim.worlds import ACTION_SIZE, OBS_SIZE
 
     folder = home / "jobs" / job
     folder.mkdir(parents=True)
@@ -405,8 +405,8 @@ def test_a_plan_whose_learned_file_changed_does_not_open(session):
 
 
 def test_with_the_weight_fixed_to_the_gripper_a_fix_may_only_change_how_often_and_how_long():
-    from soak.brain import advise
-    from soak.brain.recall import Evidence
+    from qurie.brain import advise
+    from qurie.brain.recall import Evidence
 
     was = {"weight_g": 200, "per_minute": 15.0, "minutes": 60.0}
     evidence = [Evidence("E1", "Every world stopped by heat near 7 minutes.", "jobs/2026-12-05-e1ca68b0")]
@@ -422,8 +422,8 @@ def test_with_the_weight_fixed_to_the_gripper_a_fix_may_only_change_how_often_an
 
 
 def away_session(settings, with_record: bool):
-    from soak.arm import body as bodies
-    from soak.arm.calibration import Calibration
+    from qurie.arm import body as bodies
+    from qurie.arm.calibration import Calibration
 
     away = replace(settings, agent="none", arm="away")
     store.add(away, "so101")
@@ -465,7 +465,7 @@ def test_an_arm_never_connected_cannot_be_planned_away(settings):
 
 
 def test_a_plan_learned_in_the_cloud_comes_home_ready_to_open(tmp_path, settings):
-    from soak.learn import away
+    from qurie.learn import away
 
     cloud_home = tmp_path / "cloud"
     plan_on_disk(cloud_home, "c10udjob")
@@ -488,7 +488,7 @@ def test_what_goes_to_the_cloud_is_the_arm_record_memory_and_plans_only(tmp_path
     import io
     import tarfile
 
-    from soak.learn import away
+    from qurie.learn import away
 
     home = tmp_path / "home"
     for name in ("robot", "brain", "policies", "jobs"):
@@ -511,8 +511,8 @@ def test_a_reopened_plan_runs_on_the_arm(session):
 
 
 def test_a_cloud_run_keeps_going_when_a_round_pauses_and_ends_when_ready_stopped_or_out_of_money():
-    from soak.learn import away
-    from soak.server.session import STOPPED_BY_YOU
+    from qurie.learn import away
+    from qurie.server.session import STOPPED_BY_YOU
 
     base = {"error": "", "stage": "learn", "limit": None, "learn": {"paused": ""}}
     assert not away.finished({**base, "learn": {"paused": "No gain in the last three tests"}})
@@ -534,14 +534,14 @@ class Garbled:
 
 
 def _status(motor: int, params: bytes) -> bytes:
-    from soak.arm import sts
+    from qurie.arm import sts
 
     body = bytes([motor, len(params) + 2, 0]) + params
     return bytes([0xFF, 0xFF]) + body + bytes([sts.checksum(body)])
 
 
 def test_a_garbled_reply_from_a_motor_is_a_missed_reply_the_run_can_count_not_a_crash():
-    from soak.arm.bus import BadReply, BusError
+    from qurie.arm.bus import BadReply, BusError
 
     good = _status(3, bytes([0x00, 0x08]))
     garbled = good[:-1] + bytes([good[-1] ^ 0xFF])
@@ -568,7 +568,7 @@ class Watched:
 
 
 def test_an_arm_powered_just_before_a_fault_is_handed_to_the_sentinel_as_powered(settings, monkeypatch):
-    from soak.arm import sentinel
+    from qurie.arm import sentinel
 
     quiet = replace(settings, agent="none", arm="sim")
     store.add(quiet, "so101")
@@ -594,23 +594,15 @@ def test_an_arm_powered_just_before_a_fault_is_handed_to_the_sentinel_as_powered
     assert beat["state"] == sentinel.CLOSED and beat["powered"] is True
 
 
-def test_a_qurie_setting_wins_and_the_old_soak_one_is_still_read(monkeypatch):
-    monkeypatch.setenv("SOAK_ARM", "sim")
+def test_settings_are_read_only_under_the_qurie_name(monkeypatch):
     monkeypatch.setenv("QURIE_ARM", "real")
     assert env("ARM") == "real"
     monkeypatch.delenv("QURIE_ARM")
-    assert env("ARM") == "sim"
-    monkeypatch.delenv("SOAK_ARM")
     assert env("ARM", "auto") == "auto"
 
 
-def test_the_home_is_qurie_and_an_old_soak_folder_is_still_used(tmp_path, monkeypatch):
+def test_the_home_is_the_qurie_folder_unless_one_is_named(tmp_path, monkeypatch):
     monkeypatch.delenv("QURIE_HOME", raising=False)
-    monkeypatch.delenv("SOAK_HOME", raising=False)
     assert default_home(tmp_path) == tmp_path / ".qurie"
-    (tmp_path / ".soak").mkdir()
-    assert default_home(tmp_path) == tmp_path / ".soak"
-    (tmp_path / ".qurie").mkdir()
-    assert default_home(tmp_path) == tmp_path / ".qurie"
-    monkeypatch.setenv("SOAK_HOME", str(tmp_path / "kept"))
+    monkeypatch.setenv("QURIE_HOME", str(tmp_path / "kept"))
     assert default_home(tmp_path) == tmp_path / "kept"

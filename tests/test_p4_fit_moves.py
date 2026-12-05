@@ -1,8 +1,8 @@
 import numpy as np
 import pytest
 
-from soak.arm.sim_arm import SimArm
-from soak.heat import fit, plan, run
+from qurie.arm.sim_arm import SimArm
+from qurie.heat import fit, plan, run
 
 
 @pytest.fixture(scope="module")

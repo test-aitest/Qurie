@@ -6,10 +6,10 @@ import mujoco
 import numpy as np
 import pytest
 
-from soak.arm import body, quirks
-from soak.learn import derate, realistic, tune
-from soak.sim import so101, task
-from soak.sim.worlds import Ranges, Worlds, sample_worlds
+from qurie.arm import body, quirks
+from qurie.learn import derate, realistic, tune
+from qurie.sim import so101, task
+from qurie.sim.worlds import Ranges, Worlds, sample_worlds
 
 RUN = Path(__file__).parent / "data" / "real_whole3_200g.json"
 SERVO = so101.ServoThermal()
@@ -63,7 +63,7 @@ def test_hot_worlds_learn_with_weaker_motors():
 
 def test_hot_worlds_match_on_cpu_and_gpu():
     pytest.importorskip("mujoco_warp")
-    from soak.sim.gpu import GpuWorlds
+    from qurie.sim.gpu import GpuWorlds
 
     spec = task.Spec(cycle_s=5.0, minutes=1.0)
     worlds = sample_worlds(np.random.default_rng(4), 2, Ranges(warm_c=(25.0, 35.0), torque_loss_per_c=0.0116), spec)

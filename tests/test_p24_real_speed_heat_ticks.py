@@ -3,8 +3,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from soak.heat.run import STEP_S
-from soak.server import session
+from qurie.heat.run import STEP_S
+from qurie.server import session
 
 
 class FrameClock:

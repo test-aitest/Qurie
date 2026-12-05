@@ -3,9 +3,9 @@ import pytest
 
 mjw = pytest.importorskip("mujoco_warp")
 
-from soak.sim import task
-from soak.sim.gpu import GpuWorlds
-from soak.sim.worlds import Ranges, sample_worlds
+from qurie.sim import task
+from qurie.sim.gpu import GpuWorlds
+from qurie.sim.worlds import Ranges, sample_worlds
 
 SOLVER_LIMITS = mjw.OverflowType.ITERATIONS | mjw.OverflowType.LS_ITERATIONS
 BUFFERS = mjw.OverflowType.NEFC | mjw.OverflowType.NARROWPHASE | mjw.OverflowType.BROADPHASE

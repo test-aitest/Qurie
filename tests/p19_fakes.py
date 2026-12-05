@@ -2,11 +2,11 @@ import math
 
 import numpy as np
 
-from soak.arm import sts
-from soak.arm.arm import Arm
-from soak.arm.bus import StsBus
-from soak.arm.calibration import Calibration
-from soak.sim import so101
+from qurie.arm import sts
+from qurie.arm.arm import Arm
+from qurie.arm.bus import StsBus
+from qurie.arm.calibration import Calibration
+from qurie.sim import so101
 
 REAL_RANGES = [(812, 3250), (964, 3187), (1806, 3992), (858, 3192), (0, 4095), (1329, 2831)]
 REAL_REST_DEG = [7.2, -96.4, 97.4, 73.8, -100.0, 9.7]

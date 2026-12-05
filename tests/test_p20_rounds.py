@@ -13,22 +13,22 @@ import torch
 from test_p17_brain import cert
 from test_p19_tune import DAY, MEASURED, SPEC, Fakes
 
-from soak import limits
-from soak.arm import body
-from soak.brain import memory, pages
-from soak.heat import fit
-from soak.learn import box, cloud, realistic, tune
-from soak.learn.coach import LearnPlan, LearnState
-from soak.learn.gate import GateResult
-from soak.learn.ppo import Policy, PPOConfig
-from soak.limits import Limits, Quota, Usage
-from soak.robots import store
-from soak.server import session as module
-from soak.server.hub import Hub
-from soak.server.session import STOPPED_BY_YOU, Session
-from soak.settings import Settings
-from soak.sim import task
-from soak.sim.worlds import ACTION_SIZE, OBS_SIZE, Ranges
+from qurie import limits
+from qurie.arm import body
+from qurie.brain import memory, pages
+from qurie.heat import fit
+from qurie.learn import box, cloud, realistic, tune
+from qurie.learn.coach import LearnPlan, LearnState
+from qurie.learn.gate import GateResult
+from qurie.learn.ppo import Policy, PPOConfig
+from qurie.limits import Limits, Quota, Usage
+from qurie.robots import store
+from qurie.server import session as module
+from qurie.server.hub import Hub
+from qurie.server.session import STOPPED_BY_YOU, Session
+from qurie.settings import Settings
+from qurie.sim import task
+from qurie.sim.worlds import ACTION_SIZE, OBS_SIZE, Ranges
 
 TINY = task.Spec(cube_kg=0.2, cycle_s=10.0, minutes=1.0, stop_at_c=60.0)
 PASSED = GateResult(held=1000, of=1000, stopped=0, missed=0, peak_c=50.0, hottest_room_c=30.0, hottest_peak_c=50.0, passed=True, seconds=1.0)
@@ -309,11 +309,11 @@ def test_without_a_task_cap_learning_on_this_mac_spends_nothing(settings, tiny):
 
 
 def test_the_task_cap_comes_from_the_environment(tmp_path, monkeypatch):
-    monkeypatch.delenv("SOAK_TASK_BUDGET_USD", raising=False)
+    monkeypatch.delenv("QURIE_TASK_BUDGET_USD", raising=False)
     assert Settings.from_env(tmp_path).task_budget_usd is None
-    monkeypatch.setenv("SOAK_TASK_BUDGET_USD", "20")
+    monkeypatch.setenv("QURIE_TASK_BUDGET_USD", "20")
     assert Settings.from_env(tmp_path).task_budget_usd == 20.0
-    monkeypatch.setenv("SOAK_TASK_BUDGET_USD", "-1")
+    monkeypatch.setenv("QURIE_TASK_BUDGET_USD", "-1")
     with pytest.raises(ValueError, match="QURIE_TASK_BUDGET_USD"):
         Settings.from_env(tmp_path)
 
@@ -445,9 +445,9 @@ def test_the_gpu_box_learns_and_tests_in_the_ranges_it_was_sent(tmp_path, monkey
         seen.extend(found)
         raise Built
 
-    gpu = types.ModuleType("soak.sim.gpu")
+    gpu = types.ModuleType("qurie.sim.gpu")
     gpu.GpuWorlds = worlds
-    monkeypatch.setitem(sys.modules, "soak.sim.gpu", gpu)
+    monkeypatch.setitem(sys.modules, "qurie.sim.gpu", gpu)
     with pytest.raises(Built):
         box._learn(job, lambda kind, **data: None)
     assert len(seen) == 4 and all(0.31 <= world.delay_s <= 0.32 and world.ambient_c == 3.0 for world in seen)
@@ -463,11 +463,11 @@ def test_a_task_with_no_cloud_money_left_gets_one_round(tmp_path):
 
 
 def test_the_round_count_and_check_size_come_from_settings(settings, tiny, monkeypatch):
-    monkeypatch.setenv("SOAK_ROUNDS", "2")
-    monkeypatch.setenv("SOAK_CHECK_WORLDS", "3")
+    monkeypatch.setenv("QURIE_ROUNDS", "2")
+    monkeypatch.setenv("QURIE_CHECK_WORLDS", "3")
     chosen = Settings.from_env(settings.home)
     assert (chosen.rounds, chosen.check_worlds) == (2, 3)
-    monkeypatch.setenv("SOAK_ROUNDS", "0")
+    monkeypatch.setenv("QURIE_ROUNDS", "0")
     with pytest.raises(ValueError, match="QURIE_ROUNDS"):
         Settings.from_env(settings.home)
     judged = []

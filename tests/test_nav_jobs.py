@@ -3,8 +3,8 @@ import os
 
 from fastapi.testclient import TestClient
 
-from soak import jobs
-from soak.server.app import create_app
+from qurie import jobs
+from qurie.server.app import create_app
 
 TODAY = 1_764_806_400.0
 

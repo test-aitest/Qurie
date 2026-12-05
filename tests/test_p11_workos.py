@@ -11,12 +11,12 @@ from cryptography.hazmat.primitives.asymmetric import rsa
 from fastapi.testclient import TestClient
 from starlette.websockets import WebSocketDisconnect
 
-from soak.limits import Limits
-from soak.server import workos_login
-from soak.server.app import create_app
+from qurie.limits import Limits
+from qurie.server import workos_login
+from qurie.server.app import create_app
 
 CLIENT = "client_01TEST"
-BASE = "https://soak.example"
+BASE = "https://qurie.example"
 PRIVATE = rsa.generate_private_key(public_exponent=65537, key_size=2048)
 
 
@@ -81,15 +81,15 @@ def sign_in(client: TestClient) -> None:
 
 
 def test_config_comes_from_the_environment_and_names_what_is_missing(monkeypatch):
-    for name in ("WORKOS_CLIENT_ID", "WORKOS_API_KEY", "WORKOS_COOKIE_PASSWORD", "SOAK_PUBLIC_URL"):
+    for name in ("WORKOS_CLIENT_ID", "WORKOS_API_KEY", "WORKOS_COOKIE_PASSWORD", "QURIE_PUBLIC_URL"):
         monkeypatch.delenv(name, raising=False)
-    with pytest.raises(ValueError, match="WORKOS_CLIENT_ID, WORKOS_API_KEY, WORKOS_COOKIE_PASSWORD, SOAK_PUBLIC_URL"):
+    with pytest.raises(ValueError, match="WORKOS_CLIENT_ID, WORKOS_API_KEY, WORKOS_COOKIE_PASSWORD, QURIE_PUBLIC_URL"):
         workos_login.Config.from_env()
     key = Fernet.generate_key().decode()
     monkeypatch.setenv("WORKOS_CLIENT_ID", CLIENT)
     monkeypatch.setenv("WORKOS_API_KEY", "sk_test_secret")
     monkeypatch.setenv("WORKOS_COOKIE_PASSWORD", key)
-    monkeypatch.setenv("SOAK_PUBLIC_URL", BASE + "/")
+    monkeypatch.setenv("QURIE_PUBLIC_URL", BASE + "/")
     made = workos_login.Config.from_env()
     assert (made.client_id, made.base_url) == (CLIENT, BASE)
     assert "sk_test_secret" not in repr(made) and key not in repr(made)
@@ -106,7 +106,7 @@ def test_a_stranger_is_sent_to_sign_in_and_the_api_refuses_them(app):
 def test_a_refusal_tells_the_page_where_to_sign_in(app):
     refused = TestClient(app).get("/api/state")
     assert refused.status_code == 401
-    assert refused.headers["soak-sign-in"] == "/auth/login"
+    assert refused.headers["qurie-sign-in"] == "/auth/login"
 
 
 def test_signing_in_opens_the_app_with_a_sealed_cookie(app, workos):
@@ -131,7 +131,7 @@ def test_a_tampered_cookie_is_refused(app):
     client = TestClient(app, base_url=BASE)
     sign_in(client)
     value = client.cookies.get(workos_login.COOKIE)
-    client.cookies.set(workos_login.COOKIE, value[:-4] + "AAAA", domain="soak.example")
+    client.cookies.set(workos_login.COOKIE, value[:-4] + "AAAA", domain="qurie.example")
     assert client.get("/api/state").status_code == 401
 
 
@@ -139,7 +139,7 @@ def test_an_expired_token_is_refreshed_and_the_new_cookie_is_kept(app, workos):
     client = TestClient(app, base_url=BASE)
     sign_in(client)
     sealed = app.state.access.seal({"access_token": token(exp_in=-60), "refresh_token": "refresh-1", "user": {"id": "user_01A"}})
-    client.cookies.set(workos_login.COOKIE, sealed, domain="soak.example")
+    client.cookies.set(workos_login.COOKIE, sealed, domain="qurie.example")
     response = client.get("/api/state")
     assert response.status_code == 200
     assert workos.calls[-1][1]["grant_type"] == "refresh_token" and workos.calls[-1][1]["refresh_token"] == "refresh-1"
@@ -151,7 +151,7 @@ def test_a_refused_refresh_signs_out_but_a_network_error_keeps_the_session(app, 
     client = TestClient(app, base_url=BASE)
     sign_in(client)
     expired = app.state.access.seal({"access_token": token(exp_in=-60), "refresh_token": "refresh-1", "user": {"id": "user_01A"}})
-    client.cookies.set(workos_login.COOKIE, expired, domain="soak.example")
+    client.cookies.set(workos_login.COOKIE, expired, domain="qurie.example")
     workos.down = True
     assert client.get("/api/state").status_code == 503
     assert client.cookies.get(workos_login.COOKIE) == expired
@@ -163,7 +163,7 @@ def test_a_refused_refresh_signs_out_but_a_network_error_keeps_the_session(app, 
 def test_a_token_for_another_client_is_refused(app):
     client = TestClient(app, base_url=BASE)
     sealed = app.state.access.seal({"access_token": token(client_id="client_OTHER"), "refresh_token": "r", "user": {"id": "user_01A"}})
-    client.cookies.set(workos_login.COOKIE, sealed, domain="soak.example")
+    client.cookies.set(workos_login.COOKIE, sealed, domain="qurie.example")
     assert client.get("/api/state").status_code == 401
 
 
