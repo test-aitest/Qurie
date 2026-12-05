@@ -1012,7 +1012,9 @@ export function Chat({ s, onResize }: { s: Snapshot; onResize: React.PointerEven
                 <p className="m">
                   {real
                     ? `Clear the desk around the arm. It moves itself to its start pose, then repeats ${plan.agreed ? 'the motion you agreed' : 'the task motion'}. Stop or Esc stops it any time.`
-                    : `The sim arm runs ${s.arm.speed}× faster than real time.`}
+                    : s.arm.speed > 1
+                      ? `The sim arm runs ${s.arm.speed}× faster than real time.`
+                      : 'The sim arm runs in real time, at the agreed pace.'}
                 </p>
                 {pressMove && (
                   <div className="btns">

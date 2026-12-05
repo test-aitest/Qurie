@@ -13,17 +13,18 @@ A link to a hosted copy is shared on request.
 
 ## Why it matters
 
-Small robot arms use cheap servo motors. Ask one to lift a weight again and again, and a motor gets hot. Then it gets weak or shuts itself off, often in the middle of the job. Today people guess: they slow the arm down or add rests and hope it is enough. Qurie measures how each motor heats and plans the work around it.
+Small robot arms use cheap servo motors. Lift a weight again and again and a motor gets hot, then weak, and then it shuts off in the middle of the job. Today people guess and add rests. Qurie measures each motor's heat and plans around it.
 
 ## How it works
 
-<img src="docs/flow.svg" alt="Five steps: type one sentence, agree on the motion, heat calibration, learn in the sim and test in 1,000 worlds, run on the real arm" width="100%">
+Qurie works like a small factory line. Each job moves through 8 stations. Each station makes one file, and code checks it before the next station starts.
 
-1. **Type one sentence.** Say the weight, how often and for how long.
-2. **Agree on the motion.** An agent proposes a motion and plays it on a sim arm. If your words can mean two things, it shows choice A and choice B side by side. You pick one, ask for a change, or say yes.
-3. **Heat calibration.** The arm repeats that motion with the weight until a motor gets near its limit, then folds and cools. Qurie measures how each of the 6 motors heats up and cools down.
-4. **Learn in the sim.** A MuJoCo sim with that measured heat learns how fast to move and when to rest. Then the plan is tested in 1,000 new sim worlds, with rooms from 20 to 32 °C and different motors, weights and power supplies. At least 990 worlds must finish the whole task with no motor reaching the stop temperature.
-5. **Run on the real arm.** Before each lift, Qurie reads the motor temperatures and picks the next lift from them. It compares every move with the sim and stops if something is off.
+<img src="docs/factory.svg" alt="Qurie's line: 1 spec, 2 motion (you say yes), 3 heat calibration (you click Start), 4 learn, 5 1,000-world test, 6 seal (Git commit 1), 7 real arm (you click Run, Git commit 2), 8 memory, which feeds the next job. Orange stations use a model, blue stations are code." width="100%">
+
+- **Motion.** An agent proposes a motion and plays it on a sim arm. If your words can mean two things, it shows choice A and choice B.
+- **Heat calibration.** The arm repeats the motion with the weight until a motor nears its limit, then folds and cools. Qurie measures how each of the 6 motors heats and cools.
+- **1,000-world test.** After learning in a MuJoCo sim with that heat, the plan must finish the task in at least 990 of 1,000 new worlds: rooms from 20 to 32 °C, other motors, weights and power supplies.
+- **Real arm.** The prediction is sealed first. Then, before each lift, Qurie reads the motor temperatures and picks the next lift from them.
 
 <img src="docs/app-flow.gif" alt="The app: a sentence is typed, the agent shows choice A and choice B, one is picked, the motion is agreed and heat calibration is planned" width="100%">
 
@@ -40,25 +41,30 @@ Measured on one SO-101 arm holding 200 g, on one day.
 | Lifts | 370 | 360 |
 | Hottest shoulder reading | 55 °C | 39 °C |
 
-- Both did about the same number of lifts. Without Qurie the arm had to stop at 24.7 minutes and cool down before it could go on. With Qurie it ran the full hour and no one touched it.
+- Both did about the same number of lifts, but without Qurie the arm had to stop and cool at 24.7 minutes. With Qurie no one touched it for the whole hour.
 - Qurie predicted the shoulder would warm by 12.3 °C over the hour. It warmed by 10.0 °C. The prediction was off by 1.3 °C on average and 2.3 °C at most. It guessed too hot, not too cool, which is the safe side.
 - A harder motion, using the whole arm 20 times a minute, made the shoulder too weak to lift after 15.7 minutes without Qurie. A person had to hold the arm. Qurie refused that speed before moving, because the joints would have had to turn faster than the motors allow.
 - A fairer test ran Qurie's own 6-a-minute path but without reading the temperatures. It stopped at 22.5 minutes because the power dropped, not because of heat. By then the elbow was at 49 °C and still rising. In [this chart](docs/result-same-plan.png), everything after 22.5 minutes is an estimate, not a measurement.
 
 Limits: this is one arm, one weight and one run of each kind. In the fair test the run without Qurie started 3 to 4 °C warmer, because the room was warmer.
 
-## The agent, and what code checks
+## The crew: who does what
 
-The agent is a language model you already use: Claude Code, Codex, Gemini CLI, or Gemini on Vertex AI. It has three jobs. It reads your sentence into numbers. It proposes the motion, gives a reason for each angle, and asks A or B when your words allow two. When learning gets stuck or the 1,000-world test fails, it suggests one lighter task.
+The line is run by code ([server/session.py](src/soak/server/session.py)). A language model you already use (Claude Code, Codex, Gemini CLI, or Gemini on Vertex AI) fills three roles. Code fills the rest and checks the model's work.
 
-Code checks everything it says:
+| Role | What it does | Model or code | Where | What checks it |
+| --- | --- | --- | --- | --- |
+| Reader | Turns your sentence into the weight, how often and how long | Code first, a model if needed | [crew/reader.py](src/soak/crew/reader.py), [crew/agent.py](src/soak/crew/agent.py) | Each number must be in a set range |
+| Motion proposer | Proposes the motion with a reason for each angle, asks A or B, can read a short video | Model | [crew/motion.py](src/soak/crew/motion.py), [crew/video.py](src/soak/crew/video.py) | Code refuses a motion too fast for the motors or too close to the desk. You say yes |
+| Setup | Finds the arm's joint limits and directions, and checks the arm before heat calibration and the run | Code | [arm/setup.py](src/soak/arm/setup.py), [arm/preflight.py](src/soak/arm/preflight.py) | Will not start with a silent motor, under 10.5 V, a warm motor or an arm not at rest |
+| Heat test | Runs heat calibration and fits how each motor heats and cools | Code | [heat/run.py](src/soak/heat/run.py), [heat/fit.py](src/soak/heat/fit.py) | Fits on the first 40% of the readings, checks on the rest |
+| Coach | Learns with PPO in the sim, round by round, changing one setting each round | Code | [learn/coach.py](src/soak/learn/coach.py), [learn/tune.py](src/soak/learn/tune.py) | Each round is scored in a sim with the arm's measured delay and sag. Stops after 3 rounds under 2% better |
+| Gate | Runs the 1,000-world test, makes the prediction and seals it | Code | [learn/gate.py](src/soak/learn/gate.py) | 990 of 1,000 must hold and none may reach the stop temperature, or the run stays locked |
+| Fix advisor | Suggests one lighter task when learning stalls or the test fails | Model | [brain/advise.py](src/soak/brain/advise.py) | Every sentence must cite evidence. No more than you asked, no repeat of a failed fix, then 1,000 worlds |
+| Live run | Runs on the arm, re-plans each lift from motor heat, compares each move with the sim | Code | [live.py](src/soak/live.py), [arm/guard.py](src/soak/arm/guard.py), [arm/sentinel.py](src/soak/arm/sentinel.py) | Stops at the stop temperature, under 10.5 V, after 3 missed replies, or 10° off the sim |
+| Keeper | Commits each job to local Git twice and writes the memory pages | Code | [ledger.py](src/soak/ledger.py), [brain/](src/soak/brain) | A fix is marked held or failed only from a test result |
 
-- **Numbers come from code.** Temperatures, test results and predictions are written by code. The model never writes a number into the record.
-- **Motions are checked.** Code refuses a motion that is faster than the motors allow, or that takes the weight too close to the desk.
-- **A fix counts only after it passes 1,000 worlds.** Each sentence of a fix must point to numbered evidence. Code throws out a fix that asks for more than you did, or repeats one that already failed.
-- **The real arm moves only after two clicks by a person:** one to start heat calibration and one to start the run. The run stays locked until the plan passes the 1,000-world test.
-- **The prediction is sealed first.** It is saved with its sha256 and committed to a local Git history before the run starts, so it cannot be changed afterwards.
-- **A watchdog can stop the arm** at the stop temperature, below 10.5 V, after 3 missed replies, or when a joint is 10° away from the sim.
+The model never writes a temperature, a test result or a prediction into the record. The real arm moves only after two clicks by a person: one to start heat calibration and one to start the run.
 
 ## Memory
 
@@ -66,7 +72,7 @@ Qurie keeps what it learns about each arm as a small map of facts. Each fact has
 
 <img src="docs/memory.svg" alt="Memory test: raw logs used 49,383 input tokens and repeated a failed fix 0 of 40 times; the typed evidence bundle used 25,396 tokens and repeated 9 of 40; no memory used 25,271 tokens and repeated 14 of 40" width="100%">
 
-In a test, the same model got 4 stuck tasks, 10 tries each, with three kinds of memory. Raw log files stopped it from repeating a failed fix (0 of 40) but cost about twice the tokens. The typed evidence bundle did not help much yet (9 of 40, against 14 of 40 with no memory). It reads only fixes that are settled, and that day's fixes were not settled yet. The next step is to let it read pass and fail results from the run pages too. We could not finish checking these fixes in 1,000 worlds, because the cloud runs hit their spending limit.
+In a test, the same model got 4 stuck tasks, 10 tries each, with three kinds of memory. Raw logs stopped it from repeating a failed fix (0 of 40) but cost about twice the tokens. The typed evidence did not help much yet (9 of 40, against 14 with no memory), because it reads only settled fixes and that day's fixes were not settled. The next step is to let it also read pass and fail results from the run pages. The 1,000-world checks of these fixes are not finished: the cloud runs hit their spending limit.
 
 ## What to look at
 

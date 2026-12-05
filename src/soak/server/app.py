@@ -75,7 +75,7 @@ def create_app(settings: Settings, token: str, keyed: bool = False) -> FastAPI:
         chosen = room.session.settings
         if chosen.login == "local":
             return {"checks": [asdict(row) for row in doctor.run(chosen)]}
-        return {"checks": [asdict(row) for row in doctor.served(chosen)], "usage": room.session.quota.summary()}
+        return {"checks": [asdict(row) for row in doctor.served(chosen)], "usage": room.session.quota.summary() if chosen.compute == "gpu" else None}
 
     @api.get("/robots", dependencies=[Depends(person_of)])
     def robots() -> dict:

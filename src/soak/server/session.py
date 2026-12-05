@@ -34,10 +34,10 @@ from soak.learn.cloud import GPU_PLAN, CloudCoach
 from soak.learn.coach import Coach, LearnPlan
 from soak.limits import HEAD, Meter, Quota, dollars, task_cap
 from soak.robots import catalog, store
-from soak.settings import Settings
+from soak.settings import Settings, env
 from soak.sim import so101, task
 
-SIM_SPEED = 30.0
+SIM_SPEED = float(env("SIM_SPEED", "30"))
 FRAME_HZ = 30.0
 REAL_FRAME_EVERY = 3
 FIELD_MAGIC = b"SKF1"
@@ -1387,7 +1387,7 @@ class Session:
             self._start_learning()
 
     def _drive_test(self, job: str, heat: HeatTest, sim: bool) -> None:
-        interval = 1.0 / SIM_SPEED if sim else TEST_STEP_S
+        interval = min(1.0 / SIM_SPEED, 1.0 / FRAME_HZ) if sim else TEST_STEP_S
         self.glide = None
         self.driven.set()
         try:
@@ -1398,7 +1398,7 @@ class Session:
                 with self.lock:
                     if self.halt.is_set():
                         break
-                    heat.tick(1.0 if sim else now - last)
+                    heat.tick(min((now - last) * SIM_SPEED, 1.0) if sim else now - last)
                 last = now
                 self.changed(force=False)
         finally:

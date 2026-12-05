@@ -66,7 +66,7 @@ export function Preview({ s }: { s: Snapshot }) {
   const tests = s.learn.tests
   const last = tests[tests.length - 1]
   const armLabel = s.arm.mode === 'real' ? 'Your arm' : 'Sim arm'
-  const speedNote = s.arm.mode === 'sim' ? ` · ${s.arm.speed}× speed` : ''
+  const speedNote = s.arm.mode === 'sim' ? (s.arm.speed > 1 ? ` · ${s.arm.speed}× speed` : ' · real time') : ''
   const learning = s.stage === 'learn' && !s.learn.finished
   const stalled = learning && Boolean(s.learn.paused)
   const rounds = roundsOn(s) ? s.rounds : undefined

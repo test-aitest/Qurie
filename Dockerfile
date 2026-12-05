@@ -24,6 +24,7 @@ ENV PATH="/app/.venv/bin:$PATH" \
     QURIE_LOGIN=open \
     QURIE_COMPUTE=mac \
     QURIE_ARM=sim \
+    QURIE_SIM_SPEED=1 \
     QURIE_AGENT=vertex \
     GOOGLE_CLOUD_LOCATION=global
 
