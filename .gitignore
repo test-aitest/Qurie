@@ -1,0 +1,16 @@
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.venv
+.pytest_cache/
+.ruff_cache/
+.soak/
+.qurie/
+*.log
+.env
+.env.*
+.DS_Store
+web/node_modules/

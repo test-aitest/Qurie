@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="308" viewBox="0 0 1000 308" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title>Memory test: input tokens and repeated failed fixes for raw logs, the typed evidence bundle and no memory</title>
+  <rect x="0.5" y="0.5" width="999" height="307" rx="14" fill="#FFFFFF" stroke="#E6E1D8"/>
+  <text x="22" y="36" font-size="16" font-weight="600" fill="#1C1A17">What the fix agent was given, and what it did (4 stalled tasks, 10 tries each)</text>
+  <text x="22" y="58" font-size="12.5" fill="#5E5850">Same model and same prompt every time. Only the memory changed. Measured, 120 tries in all.</text>
+  <text x="180" y="98" font-size="13" font-weight="600" fill="#3E3A35">Input tokens per try (average)</text>
+  <text x="640" y="98" font-size="13" font-weight="600" fill="#3E3A35">Repeated a fix that had already failed</text>
+  <g font-size="13.5" fill="#1C1A17">
+    <text x="22" y="133">Raw logs</text>
+    <text x="22" y="173">Typed evidence</text>
+    <text x="22" y="213">No memory</text>
+  </g>
+  <g stroke="#D9D3CA" stroke-width="1">
+    <line x1="180" y1="110" x2="180" y2="228"/>
+    <line x1="640" y1="110" x2="640" y2="228"/>
+  </g>
+  <g fill="#3E3A35">
+    <rect x="180" y="117" width="355.6" height="22" rx="4"/>
+    <rect x="180" y="157" width="182.9" height="22" rx="4"/>
+    <rect x="180" y="197" width="182.0" height="22" rx="4"/>
+    <rect x="640" y="117" width="2" height="22"/>
+    <rect x="640" y="157" width="58.5" height="22" rx="4"/>
+    <rect x="640" y="197" width="91" height="22" rx="4"/>
+  </g>
+  <g font-size="13" fill="#1C1A17">
+    <text x="527" y="133" text-anchor="end" fill="#FFFFFF" font-weight="600">49,383</text>
+    <text x="371" y="173">25,396</text>
+    <text x="370" y="213">25,271</text>
+    <text x="650" y="133">0 of 40</text>
+    <text x="707" y="173">9 of 40</text>
+    <text x="739" y="213">14 of 40</text>
+  </g>
+  <g font-size="12" fill="#5E5850">
+    <text x="22" y="254">Raw logs never repeated a failed fix, but each try read about 24,000 more tokens. The typed bundle read only settled fixes,</text>
+    <text x="22" y="272">and the fixes from that day were not settled yet, so it got about the same input as no memory. Tries of one task are alike,</text>
+    <text x="22" y="290">so these are not 40 independent samples.</text>
+  </g>
+</svg>

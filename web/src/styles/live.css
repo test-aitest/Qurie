@@ -1,0 +1,309 @@
+.gl-host {
+  position: absolute;
+  inset: 0;
+}
+.gl-host canvas.sk-gl {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.lq-gl {
+  background: linear-gradient(#f3efe8 0, rgba(243, 239, 232, 0) 32%), radial-gradient(70% 70% at 50% 58%, #ece7df, #d9d2c7);
+}
+.box textarea.txt {
+  display: block;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: transparent;
+  font: inherit;
+  font-size: 16.5px;
+  line-height: 1.5;
+  color: #1c1a17;
+  padding: 0;
+}
+.box textarea.txt::placeholder {
+  color: #8a837a;
+}
+.composer.is-off {
+  opacity: 0.6;
+}
+.composer.is-off .send {
+  background: #d9d3c9;
+  cursor: default;
+}
+.boot {
+  display: grid;
+  place-items: center;
+}
+.boot-note {
+  color: #8a837a;
+  font-size: 14px;
+}
+.linkdown {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #1c1a17;
+  color: #ffffff;
+  font-size: 13px;
+  z-index: 30;
+}
+.err-msg p {
+  margin: 0;
+  color: #1c1a17;
+}
+.err-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.step .st .bad {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #d92d20;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  animation: pop 0.3s var(--ease) both;
+}
+.step.is-fail .d {
+  color: #1c1a17;
+}
+.step.is-ok .ok {
+  animation: pop 0.3s var(--ease) both;
+}
+.boot-note.denied {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  text-align: center;
+}
+.boot-note.denied b {
+  color: #1c1a17;
+  font-weight: 600;
+  font-size: 15px;
+}
+.boot-note code {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 13px;
+  background: #ece6dd;
+  padding: 1px 6px;
+  border-radius: 6px;
+  color: #1c1a17;
+}
+.cready svg.bones {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.st-plan .plancard {
+  animation-delay: 0.15s;
+}
+.gl-frame {
+  position: absolute;
+  inset: 0;
+}
+.st-plan .planc {
+  animation-delay: 0.15s;
+}
+
+.homeb {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.homeb:disabled {
+  cursor: default;
+}
+.homeb:focus-visible {
+  outline: 2px solid #1c1a17;
+  outline-offset: 2px;
+}
+
+.okb.warnb {
+  background: #e3a008;
+  color: #1c1a17;
+}
+
+.msg.err-msg {
+  display: flex;
+  flex-direction: column;
+  animation: msgin 0.32s var(--ease) both;
+}
+
+.r-mirror .g-pose .ps.skipped {
+  color: #6e675e;
+}
+.r-mirror .g-pose .ps.skipped .b {
+  background: transparent;
+  border: 2px solid #d9d3c9;
+  color: #6e675e;
+}
+.r-mirror .g-pose .ps.skipped .b::after {
+  content: none;
+}
+.r-mirror .g-pose .ps.skipped .r {
+  visibility: visible;
+}
+
+.r-motion .g-plan {
+  display: flex;
+  flex-direction: column;
+  animation: msgin 0.32s var(--ease) both;
+}
+.app.st-motion .g-plan .spn {
+  display: block;
+}
+.st-motion .view.sim {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity 0.45s var(--ease),
+    visibility 0s,
+    transform 0.5s var(--ease);
+}
+.st-motion .seg span.v-sim {
+  background: #ffffff;
+  color: #1c1a17;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(28, 26, 23, 0.08);
+}
+.motc {
+  display: none;
+}
+.st-motion .motc {
+  display: inline-flex;
+}
+.mtiles {
+  position: absolute;
+  inset: 12px;
+  display: flex;
+  gap: 10px;
+}
+.mtile {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  border-radius: 14px;
+  border: 1px solid #e6e1d9;
+  overflow: hidden;
+}
+.mtile .chip {
+  max-width: calc(100% - 24px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.vfile {
+  display: none;
+}
+.vchip {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  height: 28px;
+  padding: 0 6px 0 10px;
+  border-radius: 999px;
+  background: #f3efe8;
+  color: #3e3a35;
+  font-size: 13px;
+  font-weight: 500;
+}
+.vchip .vname {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-right: 4px;
+}
+.ub .vchip {
+  display: flex;
+  width: fit-content;
+  margin-top: 8px;
+  background: rgba(255, 255, 255, 0.55);
+}
+.vx {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #6e675e;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.vx:hover {
+  background: #e6e1d9;
+}
+.quiet.addv {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.composer textarea.txt {
+  display: block;
+  width: 100%;
+  border: 0;
+  outline: 0;
+  resize: none;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #1c1a17;
+  padding: 2px 2px 4px;
+}
+.composer textarea.txt::placeholder {
+  color: #8a837a;
+}
+.composer .send:disabled {
+  background: #d9d3c9;
+  cursor: default;
+}
+.composer .hx-hint {
+  position: static;
+  padding: 0 2px;
+}
+
+.cask {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 6px 6px 6px 12px;
+  border-radius: 12px;
+  border: 1px solid #e6e1d9;
+  background: #ffffff;
+}
+.cask .txt {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  font-size: 13.5px;
+  color: #1c1a17;
+}
+.cask .send {
+  flex: none;
+}
+.mtiles {
+  top: 52px;
+}

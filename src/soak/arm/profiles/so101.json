@@ -1,0 +1,19 @@
+{
+  "name": "so101",
+  "measured_from": ["live-201523.jsonl", "run-194407.jsonl", "cold-idle-1204/samples.jsonl", "real-whole3-200g-1205/samples.jsonl"],
+  "delay_s": 0.07,
+  "lag_s": 0.083,
+  "sag_rad_per_nm": [0.0, 0.0499, 0.0723, 0.1164, 0.0, 0.0],
+  "sag_max_rad": 0.0436,
+  "moving_rad_s": 0.05,
+  "current_per_nm": [0.0318, 0.0306, 0.043, 0.0125, 0.0318, 0.0111],
+  "hold_share": 0.18,
+  "idle_rise_c": [2.0, 1.0, 0.0, 1.0, 2.0, 3.0],
+  "idle_tau_s": 330.0,
+  "sensor_step_c": 1.0,
+  "current_step_a": 0.0065,
+  "spike_chance": 0.002,
+  "spike_c": [2, 7],
+  "supply_v": 12.0,
+  "torque_loss_per_c": 0.0116
+}

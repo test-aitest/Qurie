@@ -1,0 +1,89 @@
+api_version: gbrain-schema-pack-v1
+name: qurie
+version: 1.0.0
+description: Robot arms, their joints, the tasks asked of them, each job, why a job stalled and the fixes Qurie checked in the sim
+gbrain_min_version: 0.60.243.0
+extends: gbrain-base-v2
+borrow_from: []
+
+page_types:
+  - name: robot
+    primitive: entity
+    path_prefixes:
+      - robots/
+    aliases: []
+    extractable: false
+    expert_routing: false
+  - name: joint
+    primitive: entity
+    path_prefixes:
+      - joints/
+    aliases: []
+    extractable: false
+    expert_routing: false
+  - name: task
+    primitive: concept
+    path_prefixes:
+      - tasks/
+    aliases: []
+    extractable: false
+    expert_routing: false
+  - name: job
+    primitive: temporal
+    path_prefixes:
+      - jobs/
+    aliases: []
+    extractable: false
+    expert_routing: false
+  - name: finding
+    primitive: annotation
+    path_prefixes:
+      - findings/
+    aliases: []
+    extractable: false
+    expert_routing: false
+  - name: fix
+    primitive: annotation
+    path_prefixes:
+      - fixes/
+    aliases: []
+    extractable: false
+    expert_routing: false
+
+link_types:
+  - name: ran_on
+  - name: for_task
+  - name: part_of
+  - name: about
+  - name: based_on
+  - name: answers
+  - name: verified_by
+    temporal: event
+  - name: refuted_by
+    temporal: event
+
+frontmatter_links:
+  - page_type: job
+    fields: [robot]
+    link_type: ran_on
+  - page_type: job
+    fields: [task]
+    link_type: for_task
+  - page_type: joint
+    fields: [robot]
+    link_type: part_of
+  - page_type: finding
+    fields: [joint]
+    link_type: about
+  - page_type: finding
+    fields: [job]
+    link_type: based_on
+  - page_type: fix
+    fields: [finding]
+    link_type: answers
+  - page_type: fix
+    fields: [verified_by]
+    link_type: verified_by
+  - page_type: fix
+    fields: [refuted_by]
+    link_type: refuted_by

@@ -1,0 +1,120 @@
+.layer {
+  display: contents;
+}
+.blink {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+}
+.blink.mark {
+  padding: 6px;
+}
+.blink:focus-visible {
+  outline: 2px solid #1c1a17;
+  outline-offset: 2px;
+}
+.brand .sbt {
+  width: 28px;
+  height: 28px;
+  margin: -2px -4px -2px 0;
+  color: #8a837a;
+}
+.newp:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.lead {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.lead .homeb {
+  margin-right: 6px;
+}
+.recent {
+  min-height: 0;
+  overflow-y: auto;
+}
+.recent a.on {
+  background: #e3ddd3;
+  color: #1c1a17;
+}
+.recent .past {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: #6e675e;
+  font-size: 13px;
+  overflow: hidden;
+}
+.srz {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 8px;
+  cursor: col-resize;
+  z-index: 2;
+  touch-action: none;
+  outline: none;
+}
+.srz::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  border-radius: 2px;
+  background: transparent;
+  transition: background 0.15s var(--ease);
+}
+.srz:hover::after,
+.app.srzing .srz::after {
+  background: #c9c1b5;
+}
+.srz:focus-visible::after {
+  background: #1c1a17;
+}
+.app.srzing {
+  cursor: col-resize;
+  user-select: none;
+}
+.app.srzing .side,
+.app.srzing .home,
+.app.srzing .top,
+.app.srzing .chat,
+.app.srzing .pv {
+  transition: none;
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 29;
+  background: rgba(28, 26, 23, 0.28);
+  animation: fadein 0.3s var(--ease) both;
+}
+.home .hsb {
+  display: none;
+}
+#robots {
+  scroll-margin-top: 16px;
+}
+@media (max-width: 860px) {
+  .srz {
+    display: none;
+  }
+  .home .hsb {
+    display: grid;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 5;
+  }
+}

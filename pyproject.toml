@@ -1,0 +1,60 @@
+[project]
+name = "soak"
+version = "0.1.0"
+description = "Measure, simulate and prove how long a robot arm can work before its motors overheat."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md"]
+authors = [{ name = "test-aitest" }]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "cryptography>=51.0.1",
+    "fastapi>=0.165.1",
+    "google-genai>=3.7.0",
+    "httpx2>=2.17.1",
+    "mcp>=2.3.0",
+    "modal>=1.7.0",
+    "mujoco>=4.1.0",
+    "mujoco-menagerie>=2026.11.4",
+    "numpy>=2.5.5",
+    "pyjwt[crypto]>=2.15.1",
+    "pyserial>=3.5",
+    "pyyaml>=6.0.4",
+    "scipy>=1.18.1",
+    "torch>=2.15.0",
+    "uvicorn[standard]>=0.55.0",
+]
+
+[project.scripts]
+qurie = "soak:main"
+soak = "soak:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.17.1",
+    "mujoco-warp>=4.1.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 200
+target-version = "py312"
+
+[tool.ruff.lint.per-file-ignores]
+"src/soak/doctor.py" = ["BLE001"]
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["soak.learn.ppo.PPOConfig"]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
